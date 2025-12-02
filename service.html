@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Services - Alpha Hospital</title>
+
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ======================================================
+   ROOT VARIABLES & RESET
+   Theme matches login page
+   ====================================================== */
+:root{
+  --primary: #00a368;
+  --secondary: #0c7738;
+  --gradient: linear-gradient(135deg,#00a368,#38ef7d);
+  --light-bg: rgba(255,255,255,0.95);
+  --muted: #687b6b;
+  --glass: rgba(255,255,255,0.15);
+  --card-radius: 14px;
+  --shadow-sm: 0 4px 14px rgba(0,0,0,0.08);
+  --shadow-md: 0 10px 30px rgba(0,0,0,0.12);
+  --accent: #b9f6ca;
+  --bg-start: #e9f9ef;
+  --bg-end: #c1f0d6;
+  --nav-height: 64px;
+  --max-width: 1200px;
+  --soft: rgba(6,100,67,0.06);
+  --glass-2: rgba(255,255,255,0.85);
+}
+
+/* Basic resets */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(120deg,var(--bg-start),var(--bg-end));
+  color:#084f2a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  min-height:100vh;
+}
+
+/* ======================================================
+   HEADER & NAV (copied from your login page)
+   Visual and behavior preserved for brand consistency
+   ====================================================== */
+header{
+  position:sticky;
+  top:0;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+  z-index:9999;
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 50px;
+  gap:12px;
+}
+
+/* Logo */
+.logo{ display:flex; align-items:center; gap:10px; }
+.logo span{ font-size:32px; color:red; font-weight:700; }
+.logo h1{ margin:0; font-size:22px; color:var(--secondary); }
+
+/* Main nav links */
+.nav-links{
+  display:flex;
+  gap:20px;
+  align-items:center;
+}
+.nav-links a{
+  color:var(--secondary);
+  text-decoration:none;
+  font-weight:500;
+  transition:0.25s;
+}
+.nav-links a:hover{ color:var(--primary); }
+
+/* Profile icon & dropdown */
+.profile-icon{ font-size:22px; color:var(--secondary); cursor:pointer; margin-left:6px; }
+.profile-dropdown{
+  position:absolute;
+  top:64px;
+  right:50px;
+  background:white;
+  width:180px;
+  border-radius:12px;
+  box-shadow:0 5px 18px rgba(0,0,0,0.18);
+  display:none;
+  flex-direction:column;
+  padding:8px 0;
+  z-index:1200;
+}
+.profile-dropdown a{
+  display:block;
+  padding:10px 14px;
+  color:var(--secondary);
+  text-decoration:none;
+}
+.profile-dropdown a:hover{ background:var(--primary); color:white; }
+
+/* Mobile menu toggle */
+.menu-toggle{ display:none; font-size:28px; cursor:pointer; color:var(--secondary); }
+
+/* ======================================================
+   SUB NAV (sticky under header, anchors to page sections)
+   ====================================================== */
+.sub-nav-wrap{
+  position:sticky;
+  top:var(--nav-height);
+  z-index:995;
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02));
+  border-bottom: 1px solid rgba(6,100,67,0.06);
+  backdrop-filter: blur(4px);
+}
+
+.sub-nav{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  align-items:center;
+  padding:12px 18px;
+  flex-wrap:wrap;
+}
+
+.sub-nav a{
+  background:transparent;
+  color:var(--secondary);
+  padding:10px 16px;
+  border-radius:28px;
+  text-decoration:none;
+  font-weight:600;
+  border:2px solid rgba(12,119,56,0.06);
+  transition:all .22s ease;
+}
+.sub-nav a.active, .sub-nav a:hover{
+  background:var(--primary);
+  color:white;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ======================================================
+   Layout utilities & hero area
+   ====================================================== */
+.container{
+  max-width:var(--max-width);
+  margin:18px auto;
+  padding:0 18px;
+}
+
+.hero{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  justify-content:space-between;
+  margin:8px auto 18px;
+  padding:14px;
+}
+.hero-left{flex:1}
+.hero-title{ font-size:26px; color:var(--secondary); font-weight:700; margin-bottom:6px; }
+.hero-sub{ color:var(--muted); font-size:14px; margin-bottom:12px; }
+
+/* quick stats */
+.stats{ display:flex; gap:12px; flex-wrap:wrap; }
+.stat{ background:var(--light-bg); padding:10px 12px; border-radius:10px; box-shadow:var(--shadow-sm); min-width:120px; text-align:center; }
+.stat h3{ color:var(--primary); font-size:18px; margin-bottom:4px; }
+.stat p{ font-size:13px; color:var(--muted) }
+
+/* ======================================================
+   Lab Grid - 4x4 (16 cards)
+   Cards are descriptive and interactive
+   ====================================================== */
+.section{ margin:26px auto; padding:0 18px; max-width:var(--max-width); }
+.section-title{ font-size:20px; color:var(--secondary); margin-bottom:12px; font-weight:700; display:flex; align-items:center; gap:10px; }
+
+.grid-4x4{
+  display:grid;
+  grid-template-columns: repeat(4,1fr);
+  gap:18px;
+}
+
+/* Card */
+.lab-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), #ffffff);
+  border-radius:12px;
+  padding:12px;
+  box-shadow:var(--shadow-md);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-height:300px;
+  transition: transform .28s ease, box-shadow .28s ease;
+  position:relative;
+}
+.lab-card:hover{ transform: translateY(-8px); box-shadow: 0 18px 40px rgba(0,0,0,0.14); }
+
+.lab-media{ width:100%; height:160px; overflow:hidden; border-radius:10px; }
+.lab-media img{ width:100%; height:100%; object-fit:cover; display:block; transition: transform .6s ease; }
+.lab-card:hover .lab-media img{ transform: scale(1.04); }
+
+.lab-title{ font-size:16px; color:var(--secondary); font-weight:700; }
+.lab-meta{ font-size:13px; color:var(--muted); display:flex; gap:8px; align-items:center; }
+.label{ background:var(--accent); color:var(--secondary); padding:6px 10px; border-radius:999px; font-weight:600; font-size:12px; box-shadow:var(--shadow-sm); }
+
+.lab-desc{ color:#264d3b; font-size:14px; flex:1; }
+
+.services-list{ display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+.service-chip{ background:linear-gradient(90deg, rgba(0,163,104,0.06), rgba(0,163,104,0.02)); padding:6px 10px; border-radius:12px; font-size:12px; color:var(--secondary); font-weight:600; border:1px solid rgba(6,100,67,0.05); }
+
+.card-footer{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:6px; }
+.spec{ display:flex; gap:10px; align-items:center; }
+.spec img{ width:44px; height:44px; object-fit:cover; border-radius:8px; box-shadow:var(--shadow-sm); }
+.spec-info{ font-size:13px; color:#174d30; }
+.spec-info b{ display:block; font-size:13px; color:var(--secondary) }
+
+.ribbon{ position:absolute; top:12px; right:-40px; transform: rotate(45deg); width:150px; text-align:center; background:var(--primary); color:white; font-weight:700; padding:6px 0; box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+
+/* Buttons */
+.btn-more{
+  background:transparent;
+  border:2px solid rgba(6,100,67,0.08);
+  padding:8px 10px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+  color:var(--secondary);
+  transition:all .18s;
+}
+.btn-more:hover{ background:var(--primary); color:white; border-color:transparent; transform:translateY(-3px); }
+
+/* ======================================================
+   Medical Section Styles
+   Contains main content + sidebar with brand chips, offers
+   ====================================================== */
+.medical-grid{ display:grid; grid-template-columns: 2fr 1fr; gap:18px; }
+.medical-main{ background: var(--light-bg); padding:18px; border-radius:12px; box-shadow:var(--shadow-md); }
+.medical-side{ background:white; padding:14px; border-radius:12px; box-shadow:var(--shadow-md); display:flex; flex-direction:column; gap:12px; }
+
+.med-row{ display:flex; gap:12px; align-items:center; }
+.med-row img{ width:96px; height:72px; object-fit:cover; border-radius:10px; box-shadow:var(--shadow-sm); }
+
+.brand-chips{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.brand-chip{ padding:8px 10px; border-radius:12px; background:linear-gradient(90deg, rgba(0,0,0,0.03), rgba(0,0,0,0.01)); font-weight:600; color:var(--secondary); border:1px solid var(--soft); }
+
+/* Offer banner */
+.offer-banner{ margin-top:12px; background: linear-gradient(90deg, rgba(0,163,104,0.12), rgba(0,163,104,0.04)); border-radius:10px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+
+/* ======================================================
+   Canteen Styles
+   Gallery, menu, diet cards
+   ====================================================== */
+.canteen-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; }
+.canteen-card{ background:white; border-radius:12px; padding:16px; box-shadow:var(--shadow-md); }
+.menu-list{ list-style:none; padding-left:0; margin-top:8px; }
+.menu-list li{ padding:8px 10px; border-radius:8px; background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01)); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.menu-list .head{ font-weight:700; color:var(--secondary) }
+
+.canteen-gallery{ display:grid; grid-template-columns: repeat(2,1fr); gap:10px; margin-top:12px; }
+.canteen-gallery img{ width:100%; height:140px; object-fit:cover; border-radius:10px; box-shadow:var(--shadow-sm); }
+
+.diet-card{ border-radius:12px; padding:12px; background: linear-gradient(90deg, rgba(0,163,104,0.06), rgba(0,163,104,0.02)); box-shadow:var(--shadow-sm); }
+
+/* ======================================================
+   FAQ & Contact small styles
+   ====================================================== */
+.faq-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+.faq-card{ background:var(--light-bg); padding:14px; border-radius:12px; box-shadow:var(--shadow-sm); }
+
+/* ======================================================
+   Modal and overlay
+   ====================================================== */
+.modal-backdrop{ position:fixed; inset:0; background:rgba(3,30,18,0.5); display:none; align-items:center; justify-content:center; z-index:1600; padding:18px; }
+.modal{ width:100%; max-width:900px; background:white; border-radius:12px; padding:18px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); position:relative; }
+.modal .close{ position:absolute; top:12px; right:12px; font-size:22px; cursor:pointer; color:var(--secondary); }
+
+/* ======================================================
+   Back-to-top button
+   ====================================================== */
+.back-top{ position:fixed; right:18px; bottom:18px; width:48px; height:48px; border-radius:50%; background:var(--primary); color:white; display:none; align-items:center; justify-content:center; box-shadow:var(--shadow-md); cursor:pointer; z-index:1500; transition: transform .18s; }
+.back-top:hover{ transform: translateY(-6px); }
+
+/* ======================================================
+   Responsive rules (mobile-specific)
+   ====================================================== */
+@media (max-width:1100px){
+  .grid-4x4{ grid-template-columns: repeat(3,1fr); }
+  .medical-grid{ grid-template-columns: 1fr; }
+  .hero{ flex-direction:column; align-items:flex-start; gap:12px; }
+}
+
+@media (max-width:800px){
+  nav{ padding:12px 18px; }
+  .menu-toggle{ display:block; }
+  .nav-links{ display:none; position:fixed; top:0; right:-100%; width:72%; height:100vh; background:white; flex-direction:column; justify-content:center; gap:18px; padding:24px; z-index:1400; box-shadow:-6px 0 24px rgba(0,0,0,0.12); }
+  .nav-links.active{ right:0; }
+  .grid-4x4{ grid-template-columns: repeat(2,1fr); gap:14px; }
+  .hero-title{ font-size:20px; }
+  .hero-sub{ font-size:13px; }
+  .sub-nav{ padding:10px 10px; overflow:auto; gap:8px; justify-content:flex-start }
+  .faq-grid{ grid-template-columns:1fr; }
+  .canteen-grid{ grid-template-columns:1fr; }
+}
+
+@media (max-width:480px){
+  .grid-4x4{ grid-template-columns: 1fr; }
+  nav{ padding:10px 14px; }
+  .logo span{ font-size:28px; }
+  .logo h1{ font-size:18px; }
+  .hero{ padding:8px; margin:8px 0; }
+  .hero-title{ font-size:18px; }
+  .hero-sub{ font-size:13px; }
+  .sub-nav{ gap:6px; padding:8px 10px; justify-content:flex-start; overflow:auto }
+  .menu-toggle{ right:18px; }
+}
+
+/* small utilities */
+.center{ text-align:center; }
+.muted{ color:var(--muted); font-size:13px; }
+.padded{ padding:12px 0; }
+
+
+/* ============================
+  Responsive modal overrides
+  Apply after existing modal CSS
+   - Targets the modal inside #modalBackdrop
+   - Keeps desktop unchanged, shrinks for tablets/phones
+   - Does NOT require HTML changes
+   ============================ */
+
+/* Desktop default: ensure sensible max size */
+#modalBackdrop .modal {
+  width: 900px;
+  max-width: 92%;
+  max-height: 85vh;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* Modal image, text and close defaults */
+#modalBackdrop .modal img {
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+}
+
+#modalBackdrop .modal h2,
+#modalBackdrop .modal #modalTitle {
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+#modalBackdrop .modal p,
+#modalBackdrop .modal #modalDesc {
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+/* Close button */
+#modalBackdrop .modal .close,
+#modalBackdrop #modalClose {
+  font-size: 22px;
+  line-height: 1;
+  padding: 6px 8px;
+}
+
+/* ============================
+   Tablet & small laptop
+   ============================ */
+@media (max-width: 900px) {
+  #modalBackdrop .modal {
+    width: 720px !important;
+    max-width: 88% !important;
+    max-height: 78vh !important;
+    padding: 16px !important;
+  }
+
+  #modalBackdrop .modal img {
+    max-height: 260px !important;
+  }
+
+  #modalBackdrop .modal h2,
+  #modalBackdrop .modal #modalTitle {
+    font-size: 1.2rem !important;
+  }
+
+  #modalBackdrop .modal p,
+  #modalBackdrop .modal #modalDesc {
+    font-size: 0.95rem !important;
+  }
+
+  #modalBackdrop .modal .close,
+  #modalBackdrop #modalClose {
+    font-size: 20px !important;
+  }
+}
+
+/* ============================
+   Mobile phones: make the modal small & tall scrollable
+   ============================ */
+@media (max-width: 600px) {
+  /* container: narrow and shorter */
+  #modalBackdrop .modal {
+    width: 92% !important;            /* nearly full width with safe margin */
+    max-width: 420px !important;      /* absolute cap for very narrow devices */
+    height: auto !important;
+    max-height: 65vh !important;      /* allow scrolling inside modal if content large */
+    padding: 12px 12px !important;
+    border-radius: 12px !important;
+    overflow-y: auto !important;
+  }
+
+  /* layout: scale down image and content */
+  #modalBackdrop .modal img {
+    width: 100% !important;
+    max-height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 8px !important;
+    margin-bottom: 8px !important;
+  }
+
+  #modalBackdrop .modal h2,
+  #modalBackdrop .modal #modalTitle {
+    font-size: 1.05rem !important;
+    margin-bottom: 6px !important;
+  }
+
+  #modalBackdrop .modal p,
+  #modalBackdrop .modal #modalDesc {
+    font-size: 0.9rem !important;
+    line-height: 1.35 !important;
+  }
+
+  /* make action button easier to tap (if inside modal) */
+  #modalBackdrop .modal a,
+  #modalBackdrop .modal button {
+    width: 10% !important;
+    box-sizing: border-box !important;
+    padding: 10px 12px !important;
+    font-size: 0.98rem !important;
+    border-radius: 10px !important;
+  }
+
+  /* Close button smaller and moved slightly inwards */
+  #modalBackdrop .modal .close,
+  #modalBackdrop #modalClose {
+    font-size: 18px !important;
+    top: 8px !important;
+    right: 8px !important;
+    padding: 4px 6px !important;
+  }
+}
+
+/* ============================
+   Extra small phones
+   ============================ */
+@media (max-width: 380px) {
+  #modalBackdrop .modal {
+    margin-left: -190px;
+    width: 320px !important;
+    max-width: 360px !important;
+    max-height: 62vh !important;
+    padding: 10px 10px !important;
+  }
+
+  #modalBackdrop .modal img {
+    max-height: 110px !important;
+    margin-top: 30px;
+  }
+
+  #modalBackdrop .modal h2,
+  #modalBackdrop .modal #modalTitle {
+    font-size: 1rem !important;
+  }
+
+  #modalBackdrop .modal p,
+  #modalBackdrop .modal #modalDesc {
+    font-size: 0.86rem !important;
+  }
+}
+
+/* Small helper: ensure backdrop centers modal properly on small screens */
+@media (max-width: 900px) {
+  #modalBackdrop {
+    align-items: flex-start; /* prevents modal from being cramped at bottom on short screens */
+    padding-top: 40px;       /* provide space for status bars */
+  }
+}
+/* ================================
+   FIX HORIZONTAL SCROLL IN MOBILE
+================================ */
+@media (max-width: 900px) {
+
+  /* Prevent ANY horizontal overflow */
+  html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+  }
+}
+
+ footer {
+  background-color: #00a368;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+  margin-top: 70px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+.footer-social {
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.footer-social a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #00a368;
+  font-size: 20px;
+  text-decoration: none;
+  transition: 0.3s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Hover Effect */
+.footer-social a:hover {
+  transform: translateY(-6px) scale(1.1);
+  background: var(--accent);
+  color: var(--secondary);
+  box-shadow: 0 8px 18px rgba(0, 128, 64, 0.35);
+}
+
+/* Color accents per platform */
+.footer-social .instagram:hover { background: #ff9a9e; }
+.footer-social .facebook:hover { background: #1877f2; color: white; }
+.footer-social .linkedin:hover { background: #0a66c2; color: white; }
+.footer-social .whatsapp:hover { background: #25D366; color: white; }
+.footer-social .mail:hover { background: #ffcc00; }
+.footer-social .youtube:hover { background: #ff0000; color: white; }
+
+
+@media (max-width: 800px){
+
+  /* Make nav compact */
+  nav{
+    padding:12px 18px;
+  }
+
+  /* Show hamburger icon */
+  .menu-toggle{
+    display:block;
+    font-size:28px;
+    cursor:pointer;
+    color:var(--secondary);
+  }
+
+  /* Hide desktop nav by default */
+  .nav-links{
+    display:none;
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:70%;
+    height:100vh;
+    background:white;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+    box-shadow:-6px 0 24px rgba(0,0,0,0.15);
+    transition:0.3s ease-in-out;
+    padding:20px;
+    z-index:2000;
+  }
+
+  /* Slide-in menu when active */
+  .nav-links.active{
+    right:0;
+    display:flex;
+  }
+
+  /* Make links larger for mobile */
+  .nav-links a{
+    font-size:18px;
+    color:var(--secondary);
+  }
+
+/* Fix hamburger / close icon visibility */
+.menu-toggle {
+    display: block;
+    font-size: 32px !important;
+    cursor: pointer;
+    color: var(--secondary);
+    z-index: 3000 !important;
+    position: relative;
+}
+/* Optional: background for better visibility */
+.menu-toggle.active {
+    color: var(--primary);
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ======================================================
+   HEADER (exact copy of login page header)
+   ====================================================== -->
+<header>
+  <nav>
+    <div class="logo"><span>+</span><h1>Alpha Hospital</h1></div>
+
+    <div class="nav-links" id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="doctor.html">Doctors</a>
+      <a href="appointment.html">Appointments</a>
+      <a href="department.html">Departments</a>
+      <a href="aboutUs.html">About Us</a>
+      <a href="bmi.html">BMI</a>
+<a href="service.html">Service</a>
+ <a href="admin.html"><i class="fa-solid fa-screwdriver-wrench profile-icon" ></i>
+</a>
+
+      <!-- Profile Icon -->
+      <i class="fa-solid fa-user profile-icon" id="profileIcon"></i>
+    </div>
+
+    <div class="menu-toggle" id="menuToggle">☰</div>
+  </nav>
+</header>
+
+<!-- Profile Dropdown -->
+<div class="profile-dropdown" id="profileDropdown">
+  <a href="registration.html">Registration</a>
+  <a href="login.html">Login</a>
+</div>
+
+<!-- ======================================================
+   SUB NAV: Sections quick links (sticky)
+   ====================================================== -->
+<div class="sub-nav-wrap">
+  <div class="sub-nav" id="subNav">
+    <a href="#labs" class="active">Labs</a>
+    <a href="#medical">Medical Store</a>
+    <a href="#canteen">Canteen</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div>
+
+<!-- ======================================================
+   HERO (intro + stats + quick actions)
+   ====================================================== -->
+<div class="container hero" role="banner" aria-labelledby="heroTitle">
+  <div class="hero-left">
+    <div id="heroTitle" class="hero-title">Hospital Services — Diagnostics, Pharmacy & Canteen</div>
+    <div class="hero-sub">Explore our comprehensive labs, 24×7 blood bank, fully-stocked medical store and hygienic canteen. Tap any section to jump there.</div>
+
+    <div class="stats padded">
+      <div class="stat"><h3>16</h3><p>Lab Units</p></div>
+      <div class="stat"><h3>24/7</h3><p>Emergency</p></div>
+      <div class="stat"><h3>5000+</h3><p>Patients</p></div>
+      <div class="stat"><h3>100+</h3><p>Brands</p></div>
+    </div>
+  </div>
+
+  <div class="hero-right" aria-hidden="true" style="min-width:260px;">
+    <div style="background:var(--light-bg);padding:12px;border-radius:12px;box-shadow:var(--shadow-sm)">
+      <div style="display:flex;gap:10px;align-items:center">
+        <div style="width:46px;height:46px;border-radius:10px;background:linear-gradient(180deg,#fff,#f4fff4);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm)">
+          <i class="fa-solid fa-phone" style="color:var(--primary)"></i>
+        </div>
+        <div>
+          <div style="font-weight:700">Emergency Hotline</div>
+          <div class="muted" style="font-size:14px">+91 98765 43210</div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;padding:8px;border-radius:10px;background:linear-gradient(90deg, rgba(0,163,104,0.06), rgba(0,163,104,0.02));">
+        <div style="font-weight:700;color:var(--secondary)">Book Online</div>
+        <div class="muted" style="font-size:13px;margin-top:6px">Reserve tests & medicines for quick pickup</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+   LABS SECTION (full 16 cards - 4 columns)
+   ====================================================== -->
+<section id="labs" class="section" aria-labelledby="labsTitle">
+  <div class="container" style="padding:0">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px">
+      <div class="section-title" id="labsTitle"><i class="fa-solid fa-vial" style="color:var(--primary)"></i>&nbsp; Laboratory Services</div>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <input id="labSearch" type="search" placeholder="Search labs or tests..." style="padding:10px;border-radius:10px;border:1px solid var(--soft);width:260px">
+        <select id="filterType" style="padding:10px;border-radius:8px;border:1px solid var(--soft)">
+          <option value="all">All Labs</option>
+          <option value="pathology">Pathology</option>
+          <option value="radiology">Radiology</option>
+          <option value="blood">Blood Bank</option>
+          <option value="special">Special Labs</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-4x4" id="labsGrid">
+      <!-- Cards 1 - 8 (top row and second row) -->
+      <!-- Card 1 -->
+      <article class="lab-card" data-type="pathology" data-name="Complete Blood Count">
+        <div class="ribbon">24×7</div>
+        <div class="lab-media"><img src="Pathology-Lab.webp" alt="CBC image"></div>
+        <div class="lab-title">Complete Blood Count (CBC)</div>
+        <div class="lab-meta"><span class="label">Pathology</span><span class="muted">OPD: 8 AM - 6 PM</span></div>
+        <p class="lab-desc">Comprehensive CBC with automated analyzers for fast and accurate hemogram reports.</p>
+        <div class="services-list"><span class="service-chip">Hb</span><span class="service-chip">RBC</span><span class="service-chip">WBC</span></div>
+        <div class="card-footer">
+          <div class="spec"><img src="ledies_doctor-profile.avif" alt="Dr Riya"><div class="spec-info"><b>Dr. Riya Patel</b><span class="muted">MD Pathology</span></div></div>
+          <button class="btn-more" data-modal='{"title":"CBC Lab","img":"cbc.png","desc":"Complete Blood Count with next-day reporting. Home sample collection available.","timing":"8 AM - 6 PM","specialist":"Dr. Riya Patel (MD)"}'>Details</button>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="lab-card" data-type="radiology" data-name="Radiology Imaging">
+        <div class="lab-media"><img src="Radiology_lab.jpg" alt="Radiology"></div>
+        <div class="lab-title">Radiology & Imaging</div>
+        <div class="lab-meta"><span class="label">Radiology</span><span class="muted">OPD: 9 AM - 8 PM</span></div>
+        <p class="lab-desc">High-resolution X-Ray, CT and MRI with PACS-enabled reporting and radiologist interpretation.</p>
+        <div class="services-list"><span class="service-chip">X-Ray</span><span class="service-chip">CT</span><span class="service-chip">MRI</span></div>
+        <div class="card-footer">
+          <div class="spec"><img src="doctor-profile.avif" alt="Dr Sanjay"><div class="spec-info"><b>Dr. Sanjay Patil</b><span class="muted">MD Radiology</span></div></div>
+          <button class="btn-more" data-modal='{"title":"Radiology","img":"Radiology.png","desc":"Digital imaging services with quick report turnaround and specialist consultation.","timing":"9 AM - 8 PM","specialist":"Dr. Sanjay Patil (MD)"}'>Details</button>
+        </div>
+      </article>      
+
+      <!-- Card 3 -->
+      <article class="lab-card" data-type="microbiology" data-name="Microbiology">
+        <div class="lab-media"><img src="Microbiology_lab.jpg" alt="Microbiology"></div>
+        <div class="lab-title">Microbiology Lab</div>
+        <div class="lab-meta"><span class="label">Microbiology</span><span class="muted">OPD: 8 AM - 5 PM</span></div>
+        <p class="lab-desc">Culture & sensitivity, bacteriology and PCR-based viral detection with antibiotic guidance.</p>
+        <div class="services-list"><span class="service-chip">Culture</span><span class="service-chip">Sensitivity</span><span class="service-chip">PCR</span></div>
+        <div class="card-footer">
+          <div class="spec"><img src="doctor-profile.avif" alt="Dr Varun"><div class="spec-info"><b>Dr. Varun Shah</b><span class="muted">PhD Microbiology</span></div></div>
+          <button class="btn-more" data-modal='{"title":"Microbiology","img":"micro.jpg","desc":"Culture & molecular testing for bacterial and viral agents with fast reporting.","timing":"8 AM - 5 PM","specialist":"Dr. Varun Shah (PhD)"}'>Details</button>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="lab-card" data-type="biochemistry" data-name="Biochemistry">
+        <div class="lab-media"><img src="Biochemistry_lab.jpg" alt="Biochemistry"></div>
+        <div class="lab-title">Biochemistry Lab</div>
+        <div class="lab-meta"><span class="label">Biochemistry</span><span class="muted">OPD: 9 AM - 6 PM</span></div>
+        <p class="lab-desc">Metabolic panels including LFT, KFT, lipid profile and hormonal assays with rigorous QC.</p>
+        <div class="services-list"><span class="service-chip">LFT</span><span class="service-chip">KFT</span><span class="service-chip">Lipids</span></div>
+        <div class="card-footer">
+          <div class="spec"><img src="doctor-profile.avif" alt="Dr Anil"><div class="spec-info"><b>Dr. Anil Kumar</b><span class="muted">MD Biochemistry</span></div></div>
+          <button class="btn-more" data-modal='{"title":"Biochemistry","img":"Biochemistry.jpg","desc":"Accurate metabolic testing with automated analyzers and quality-controlled workflow.","timing":"9 AM - 6 PM","specialist":"Dr. Anil Kumar (MD)"}'>Details</button>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="lab-card" data-type="endocrine" data-name="Hormone Testing">
+        <div class="lab-media"><img src="Endocrine_lab.jpg" alt="Hormone Testing"></div>
+        <div class="lab-title">Hormone & Endocrine Lab</div>
+        <div class="lab-meta"><span class="label">Endocrine</span><span class="muted">OPD: 9 AM - 4 PM</span></div>
+        <p class="lab-desc">Comprehensive hormone panels (thyroid, reproductive, cortisol, insulin) and specialist interpretation.</p>
+        <div class="services-list"><span class="service-chip">Thyroid</span><span class="service-chip">Insulin</span><span class="service-chip">Cortisol</span></div>
+        <div class="card-footer">
+          <div class="spec"><img src="ledies_doctor-profile.avif" alt="Dr Priya"><div class="spec-info"><b>Dr. Priya Joshi</b><span class="muted">Endocrinologist</span></div></div>
+          <button class="btn-more" data-modal='{"title":"Hormone Lab","img":"harmone.jpg","desc":"Detailed endocrine testing with accurate reports and counseling.","timing":"9 AM - 4 PM","specialist":"Dr. Priya Joshi (Endocrinologist)"}'>Details</button>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="lab-card" data-type="pathology" data-name="Urine Analysis">
+        <div class="lab-media"><img src="patho.jpg" alt="Urine Analysis"></div>
+        <div class="lab-title">Urine Analysis Lab</div>
+        <div class="lab-meta"><span class="label">Pathology</span><span class="muted">OPD: 8 AM - 3 PM</span></div>
+        <p class="lab-desc">Routine urinalysis, culture and nephrology-focused investigations with specialist reporting.</p>
+        <div class="services-list"><span class="service-chip">Routine</span><span class="service-chip">Culture</span><span class="service-chip">Kidney</span></div>
+        <div class="card-footer">
+          <div class="spec"><img src="ledies_doctor-profile.avif" alt="Dr Preeti"><div class="spec-info"><b>Dr. Preeti Gokhale</b><span class="muted">MD</span></div></div>
+          <button class="btn-more" data-modal='{"title":"Urine Lab","img":"Urine.jpg","desc":"Routine and advanced urine testing with culture support and nephrology referral.","timing":"8 AM - 3 PM","specialist":"Dr. Preeti Gokhale (MD)"}'>Details</button>
+        </div>
+      </article>
+
+      <!-- Card 7 -->
+      <article class="lab-card" data-type="cardio" data-name="Cardiology Diagnostics">
+        <div class="ribbon" style="background:#ff6b6b">Cardio</div>
+        <div class="lab-media"><img src="CARDIO.jpg" alt="Cardiology"></div>
+        <div class="lab-title">Cardiology Diagnostics</div>
+        <div class="lab-meta"><span class="label">Cardio</span><span class="muted">OPD: 10 AM - 4 PM</span></div>
+        <p class="lab-desc">ECG, Echo, TMT and cardiologist consultations with immediate preliminary findings for urgent care.</p>
+        <div class="services-list"><span class="service-chip">ECG</span><span class="service-chip">Echo</span><span class="service-chip">TMT</span></div>
+        <div class="card-footer">
+          <div class="spec"><img src="doctor-profile.avif" alt="Dr Aditya"><div class="spec-info"><b>Dr. Aditya Kulkarni</b><span class="muted">DM Cardio</span></div></div>
+          <button class="btn-more" data-modal='{"title":"Cardiology Diagnostics","img":"Cardio1.jpg","desc":"Cardiac diagnostics with cardiology review and emergency protocols.","timing":"10 AM - 4 PM","specialist":"Dr. Aditya Kulkarni (DM)"}'>Details</button>
+        </div>
+      </article>
+
+      <!-- Card 8 -->
+      <article class="lab-card" data-type="histopath" data-name="Histopathology">
+        <div class="lab-media"><img src="Histopathology-Biopsy.jpg" alt="Histopathology"></div>
+        <div class="lab-title">Biopsy & Histopathology</div>
+        <div class="lab-meta"><span class="label">Histopath</span><span class="muted">OPD: 9 AM - 5 PM</span></div>
+        <p class="lab-desc">Tissue processing, H&E, IHC and detailed histopathology with second-opinion support.</p>
+        <div class="services-list"><span class="service-chip">Biopsy</span><span class="service-chip">IHC</span><span class="service-chip">Reporting</span></div>
+        <div class="card-footer">
+          <div class="spec"><img src="ledies_doctor-profile.avif" alt="Dr Meera"><div class="spec-info"><b>Dr. Meera Gupta</b><span class="muted">MD Pathology</span></div></div>
+          <button class="btn-more" data-modal='{"title":"Histopathology","img":"Biopsy1.png","desc":"Expert histopathology with immunohistochemistry and detailed reporting.","timing":"9 AM - 5 PM","specialist":"Dr. Meera Gupta (MD)"}'>Details</button>
+        </div>
+      </article>
+
+      <!-- Cards 9 - 16 (third and fourth rows) -->
+      <!-- Card 9 -->
+      <article class="lab-card" data-type="immunology" data-name="Immunology & Allergy">
+        <div class="lab-media"><img src="immunology.jpg" alt="Immunology"></div>
+        <div class="lab-title">Immunology & Allergy</div>
+        <div class="lab-meta"><span class="label">Immunology</span><span class="muted">OPD: 11 AM - 6 PM</span></div>
+        <p class="lab-desc">Allergy panels, IgE, autoimmune screens and immunology consults for personalized treatment plans.</p>
+        <div class="services-list"><span class="service-chip">Allergy</span><span class="service-chip">IgE</span><span class="service-chip">Autoimmune</span></div>
+        <div class="card-footer">
+          <div class="spec"><img src="ledies_doctor-profile.avif" alt="Dr Priya S"><div class="spec-info"><b>Dr. Priya Singh</b><span class="muted">MD Immunology</span></div></div>
+          <button class="btn-more" data-modal='{"title":"Immunology & Allergy","img":"Allergy.jpg","desc":"Comprehensive allergy and immune testing with specialist review.","timing":"11 AM - 6 PM","specialist":"Dr. Priya Singh (MD)"}'>Details</button>
+        </div>
+      </article>
+
+      <!-- Card 10 -->
+      <article class="lab-card" data-type="genetics" data-name="Genetics & Molecular">
+        <div class="lab-media"><img src="Genetics & Molecular Lab.jpg" alt="Genetics"></div>
+        <div class="lab-title">Genetics & Molecular Lab</div>
+        <div class="lab-meta"><span class="label">Genetics</span><span class="muted">OPD: 9 AM - 5 PM</span></div>
+        <p class="lab-desc">NGS, PCR and genetic screening for hereditary conditions with prenatal counselling services.</p>
+        <div class="services-list"><span class="service-chip">NGS</span><span class="service-chip">PCR</span><span class="service-chip">Panel</span></div>
+        <div class="card-footer">
+          <div class="spec"><img src="ledies_doctor-profile.avif" alt="Dr Neha"><div class="spec-info"><b>Dr. Neha Rathod</b><span class="muted">PhD Genetics</span></div></div>
+          <button class="btn-more" data-modal='{"title":"Genetics & Molecular","img":"Genetics.png","desc":"Molecular diagnostics including NGS and PCR-based tests with genetic counselling.","timing":"9 AM - 5 PM","specialist":"Dr. Neha Rathod (PhD)"}'>Details</button>
+        </div>
+      </article>
+
+      <!-- Card 11 -->
+      <article class="lab-card" data-type="blood" data-name="Blood Bank">
+        <div class="ribbon">Blood Bank</div>
+        <div class="lab-media"><img src="Blood Bank & Transfusion.jpg" alt="Blood Bank"></div>
+        <div class="lab-title">Blood Bank & Transfusion</div>
+        <div class="lab-meta"><span class="label">Blood Bank</span><span class="muted">24×7</span></div>
+        <p class="lab-desc">Round-the-clock availability of blood components: PRBC, platelets and plasma with safe transfusion protocols.</p>
+        <div class="services-list"><span class="service-chip">Donation</span><span class="service-chip">Crossmatch</span><span class="service-chip">Components</span></div>
+        <div class="card-footer">
+          <div class="spec"><img src="doctor-profile.avif" alt="Dr Rahul"><div class="spec-info"><b>Dr. Rahul Deshmukh</b><span class="muted">MD Hematology</span></div></div>
+          <button class="btn-more" data-modal='{"title":"Blood Bank","img":"Blood Bank.webp","desc":"Emergency blood bank with component separation and donor services.","timing":"24×7","specialist":"Dr. Rahul Deshmukh (MD)"}'>Details</button>
+        </div>
+      </article>
+
+      <!-- Card 12 -->
+      <article class="lab-card" data-type="dental" data-name="Dental Diagnostics">
+        <div class="lab-media"><img src="Dental Diagnostic Suite.jpg" alt="Dental"></div>
+        <div class="lab-title">Dental Diagnostic Suite</div>
+        <div class="lab-meta"><span class="label">Dental</span><span class="muted">OPD: 9 AM - 5 PM</span></div>
+        <p class="lab-desc">Intraoral imaging, OPG and dental prosthetic assessment to guide clinical dental treatment.</p>
+        <div class="services-list"><span class="service-chip">OPG</span><span class="service-chip">Intraoral</span><span class="service-chip">Prosthetic</span></div>
+        <div class="card-footer">
+          <div class="spec"><img src="ledies_doctor-profile.avif" alt="Dr Kavita"><div class="spec-info"><b>Dr. Kavita Shah</b><span class="muted">BDS, MDS</span></div></div>
+          <button class="btn-more" data-modal='{"title":"Dental Diagnostics","img":"Dental.webp","desc":"Digital dental imaging and prosthetic assessments for comprehensive dental care.","timing":"9 AM - 5 PM","specialist":"Dr. Kavita Shah (BDS,MDS)"}'>Details</button>
+        </div>
+      </article>
+
+      <!-- Card 13 -->
+      <article class="lab-card" data-type="rehab" data-name="Physiotherapy & Rehab">
+        <div class="lab-media"><img src="Physiotherapy & Rehab Lab.jpg" alt="Physio"></div>
+        <div class="lab-title">Physiotherapy & Rehabilitation</div>
+        <div class="lab-meta"><span class="label">Rehab</span><span class="muted">OPD: 8 AM - 4 PM</span></div>
+        <p class="lab-desc">Rehab programs including physiotherapy, gait analysis and occupational therapy for faster recovery.</p>
+        <div class="services-list"><span class="service-chip">Physio</span><span class="service-chip">Hydrotherapy</span><span class="service-chip">Occupational</span></div>
+        <div class="card-footer">
+          <div class="spec"><img src="doctor-profile.avif" alt="Physio"><div class="spec-info"><b>Mr. Suresh</b><span class="muted">MPT</span></div></div>
+          <button class="btn-more" data-modal='{"title":"Physiotherapy","img":"Physiotherapy.jpg","desc":"Personalised rehab plans and modern equipment for post-op and chronic care.","timing":"8 AM - 4 PM","specialist":"Mr. Suresh (MPT)"}'>Details</button>
+        </div>
+      </article>
+
+      <!-- Card 14 -->
+      <article class="lab-card" data-type="diabetes" data-name="Diabetes Care">
+        <div class="lab-media"><img src="Diabetes Care Lab.jpg" alt="Diabetes"></div>
+        <div class="lab-title">Diabetes Care Lab</div>
+        <div class="lab-meta"><span class="label">Diabetes</span><span class="muted">OPD: 8 AM - 2 PM</span></div>
+        <p class="lab-desc">HbA1c, glucose monitoring and integrated nutrition counseling for diabetes management.</p>
+        <div class="services-list"><span class="service-chip">HbA1c</span><span class="service-chip">Glucose</span><span class="service-chip">Diet</span></div>
+        <div class="card-footer">
+          <div class="spec"><img src="doctor-profile.avif" alt="Dr Amit"><div class="spec-info"><b>Dr. Amit Pawar</b><span class="muted">Diabetologist</span></div></div>
+          <button class="btn-more" data-modal='{"title":"Diabetes Care","img":"Diabetes.png","desc":"Diabetes monitoring and counseling with personalized diet plans.","timing":"8 AM - 2 PM","specialist":"Dr. Amit Pawar (Diabetologist)"}'>Details</button>
+        </div>
+      </article>
+
+      <!-- Card 15 -->
+      <article class="lab-card" data-type="ultrasound" data-name="Ultrasound & Sonography">
+        <div class="lab-media"><img src="Ultrasound & Sonography.jpg" alt="Ultrasound"></div>
+        <div class="lab-title">Ultrasound & Sonography</div>
+        <div class="lab-meta"><span class="label">Radiology</span><span class="muted">OPD: 9 AM - 6 PM</span></div>
+        <p class="lab-desc">Obstetric and abdominal ultrasound with Doppler studies and trained sonographers.</p>
+        <div class="services-list"><span class="service-chip">Obstetric</span><span class="service-chip">Abdominal</span><span class="service-chip">Doppler</span></div>
+        <div class="card-footer">
+          <div class="spec"><img src="ledies_doctor-profile.avif" alt="Dr Nisha"><div class="spec-info"><b>Dr. Nisha Rana</b><span class="muted">MD Radiology</span></div></div>
+          <button class="btn-more" data-modal='{"title":"Ultrasound & Sonography","img":"Ultrasound.png","desc":"High resolution sonography for obstetrics, abdomen and vascular studies.","timing":"9 AM - 6 PM","specialist":"Dr. Nisha Rana (MD)"}'>Details</button>
+        </div>
+      </article>
+
+      <!-- Card 16 -->
+      <article class="lab-card" data-type="oncology" data-name="Oncology Markers">
+        <div class="lab-media"><img src="Oncology Markers & Tumor Panel.webp" alt="Oncology"></div>
+        <div class="lab-title">Oncology Markers & Tumor Panel</div>
+        <div class="lab-meta"><span class="label">Oncology</span><span class="muted">OPD: 9 AM - 4 PM</span></div>
+        <p class="lab-desc">Tumor marker panels and monitoring for diagnosis and therapy response with oncologist collaboration.</p>
+        <div class="services-list"><span class="service-chip">CEA</span><span class="service-chip">CA125</span><span class="service-chip">PSA</span></div>
+        <div class="card-footer">
+          <div class="spec"><img src="doctor-profile.avif" alt="Dr Ramesh"><div class="spec-info"><b>Dr. Ramesh Kumar</b><span class="muted">Oncologist</span></div></div>
+          <button class="btn-more" data-modal='{"title":"Oncology Markers","img":"Oncology.webp","desc":"Tumor marker panels with multidisciplinary oncology review and monitoring.","timing":"9 AM - 4 PM","specialist":"Dr. Ramesh Kumar (Oncologist)"}'>Details</button>
+        </div>
+      </article>
+
+    </div> <!-- end grid -->
+
+    <div style="margin-top:12px" class="muted">Tip: Use the search box to quickly find a lab or test. Tap "Details" for more information or to book an appointment.</div>
+  </div>
+</section>
+
+<!-- ======================================================
+   MEDICAL SECTION (pharmacy) - detailed layout & offers
+   ====================================================== -->
+<section id="medical" class="section">
+  <div class="container" style="padding:0">
+    <div class="section-title"><i class="fa-solid fa-pills" style="color:var(--primary)"></i>&nbsp; Medical Store & Pharmacy</div>
+
+    <div class="medical-grid">
+      <!-- Main -->
+      <div class="medical-main">
+        <h3 style="color:var(--secondary);margin-bottom:8px">What we offer</h3>
+        <p class="muted">Our on-site pharmacy stocks major national and trusted brands. Emergency medicines are available 24×7, with cold-chain handling for insulin and temperature-sensitive medications. Expert pharmacists provide counselling on dosage, drug interactions and chronic refill planning.</p>
+
+        <div style="display:flex;gap:18px;margin-top:14px;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px;background:white;padding:12px;border-radius:10px;box-shadow:var(--shadow-sm)">
+            <b>Top Services</b>
+            <ul style="margin-top:8px;color:var(--muted)">
+              <li>Prescription fulfillment & safe substitution guidance</li>
+              <li>Emergency dispensing 24×7</li>
+              <li>OT & surgical supplies</li>
+              <li>Baby & mother care products</li>
+            </ul>
+          </div>
+
+          <div style="width:260px;background:white;padding:12px;border-radius:10px;box-shadow:var(--shadow-sm)">
+            <b>Brands (sample)</b>
+            <div class="brand-chips" style="margin-top:8px">
+              <div class="brand-chip">Cipla</div>
+              <div class="brand-chip">Sun Pharma</div>
+              <div class="brand-chip">Dr Reddy's</div>
+              <div class="brand-chip">Lupin</div>
+              <div class="brand-chip">Himalaya</div>
+              <div class="brand-chip">Zydus</div>
+            </div>
+            <div style="margin-top:10px;font-size:13px;color:var(--muted)">Senior citizen discount & bulk refill offers available.</div>
+          </div>
+        </div>
+
+        <div class="offer-banner" style="margin-top:14px">
+          <div><b>Offer:</b> 10% off for senior citizens | 5% off for OPD patients on presentation of ID.</div>
+          <div style="font-weight:700;color:var(--primary)">Reserve medicines online</div>
+        </div>
+
+        <h4 style="margin-top:18px;color:var(--secondary)">Meet our Pharmacy Team</h4>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+          <div style="background:white;padding:10px;border-radius:10px;box-shadow:var(--shadow-sm);min-width:220px">
+            <div style="font-weight:700">Mr. Rahul Dev</div>
+            <div style="color:var(--muted)">B.Pharm, M.Pharm — Chief Pharmacist</div>
+            <div style="margin-top:8px;font-size:13px;color:#2d5d46">Expert in drug interactions and dosage counselling.</div>
+          </div>
+          <div style="background:white;padding:10px;border-radius:10px;box-shadow:var(--shadow-sm);min-width:220px">
+            <div style="font-weight:700">Ms. Neha Patil</div>
+            <div style="color:var(--muted)">D.Pharm — Assistant Pharmacist</div>
+            <div style="margin-top:8px;font-size:13px;color:#2d5d46">Helps with OTC and chronic refills.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <img src="pharm1.jpg" alt="pharmacy" style="width:180px;height:120px;object-fit:cover;border-radius:10px;box-shadow:var(--shadow-sm)">
+          <img src="pharm2.webp" alt="pharmacy2" style="width:180px;height:120px;object-fit:cover;border-radius:10px;box-shadow:var(--shadow-sm)">
+          <img src="pharm3.jpg" alt="pharmacy3" style="width:180px;height:120px;object-fit:cover;border-radius:10px;box-shadow:var(--shadow-sm)">
+        </div>
+
+      </div>
+
+      <!-- Side panel -->
+      <aside class="medical-side">
+        <div style="font-weight:700;color:var(--secondary)">Quick Links</div>
+        <a href="#labs" style="text-decoration:none;color:var(--secondary);padding:10px;border-radius:8px;display:block;background:linear-gradient(180deg, rgba(0,0,0,0.02), transparent)">View All Labs</a>
+        <a href="#contact" style="text-decoration:none;color:var(--secondary);padding:10px;border-radius:8px;display:block;margin-top:6px;background:linear-gradient(180deg, rgba(0,0,0,0.02), transparent)">Contact Pharmacy</a>
+
+        <div style="margin-top:8px">
+          <div style="font-weight:700;color:var(--secondary)">Emergency Meds</div>
+          <div class="muted" style="margin-top:6px">We stock resuscitation drugs, antiemetics, analgesics and emergency antibiotics round-the-clock.</div>
+        </div>
+
+        <div style="margin-top:8px">
+          <div style="font-weight:700;color:var(--secondary)">Reserve & Deliver</div>
+          <div class="muted" style="margin-top:6px">Reserve medicines online and pick up at pharmacy counter. We also deliver to admitted patients' rooms.</div>
+        </div>
+
+        <div style="margin-top:8px">
+          <div style="font-weight:700;color:var(--secondary)">Pharmacy Gallery</div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <img src="pharm4.webp" style="width:70px;height:60px;object-fit:cover;border-radius:8px" alt="thumb1">
+            <img src="pharm5.jpg" style="width:70px;height:60px;object-fit:cover;border-radius:8px" alt="thumb2">
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+   CANTEEN SECTION - gallery, menu, diet plans
+   ====================================================== -->
+<section id="canteen" class="section">
+  <div class="container" style="padding:0">
+    <div class="section-title"><i class="fa-solid fa-utensils" style="color:var(--primary)"></i>&nbsp; Canteen & Food Services</div>
+
+    <div class="canteen-grid">
+      <div class="canteen-card">
+        <h3 style="color:var(--secondary)">Hygienic Food Preparation</h3>
+        <p class="muted">Our canteen follows strict hygiene protocols — kitchen sanitized several times daily, staff in PPE and meals prepared per dietician-approved recipes.</p>
+
+        <div style="margin-top:12px">
+          <div style="font-weight:700">Menu Highlights</div>
+          <ul class="menu-list">
+            <li><span class="head">Breakfast</span> <span>Oats / Idli / Upma - ₹40</span></li>
+            <li><span class="head">Lunch</span> <span>Roti, Dal, Sabzi, Rice - ₹120</span></li>
+            <li><span class="head">Dinner</span> <span>Soup + Light Meal - ₹80</span></li>
+            <li><span class="head">Snacks</span> <span>Tea/Coffee + Biscuits - ₹30</span></li>
+          </ul>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="diet-card"><b>Free Meals</b><div class="muted" style="margin-top:6px">Admitted patients receive diet-specific meals free of cost as per hospital policy. Relatives can purchase meals at nominal prices.</div></div>
+        </div>
+      </div>
+
+      <div class="canteen-card">
+        <h3 style="color:var(--secondary)">Diet Plans & Nutrition</h3>
+        <p class="muted">Our dietician prepares diet charts tailored to clinical needs — cardiac, diabetic, renal and recovery-specific meal plans available.</p>
+
+        <div style="margin-top:12px">
+          <b>Sample Diets</b>
+          <div style="margin-top:8px;color:var(--muted)">Low sodium cardiac diet, low sugar diabetic diet, protein-rich post-op meals, and high-fiber vegetarian options.</div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="diet-card">
+            <b>Cooking Staff</b>
+            <div style="color:var(--muted);margin-top:6px">Chef Mahesh — Diploma in Culinary Arts<br>Chef Radhika — Certified Nutrition Cook</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="canteen-card">
+        <h3 style="color:var(--secondary)">Gallery</h3>
+        <div class="canteen-gallery">
+          <img src="canteen1.jpg" alt="canteen1">
+          <img src="canteen2.jpg" alt="canteen2">
+          <img src="canteen3.jpg" alt="canteen3">
+          <img src="canteen4.jpg" alt="canteen4">
+        </div>
+
+        <div style="margin-top:12px">
+          <a href="#menuDownload" style="display:inline-block;background:var(--primary);color:white;padding:8px 12px;border-radius:8px;text-decoration:none">Download Sample Menu</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======================================================
+   FAQ SECTION
+   ====================================================== -->
+<section id="faq" class="section">
+  <div class="container" style="padding:0">
+    <div class="section-title"><i class="fa-solid fa-circle-question" style="color:var(--primary)"></i>&nbsp; Frequently Asked Questions</div>
+
+    <div class="faq-grid" style="margin-top:12px">
+      <div class="faq-card">
+        <b>How do I book a lab test?</b>
+        <p class="muted" style="margin-top:6px">Book online via the website or call our helpline +91 98765 43210. Home sample collection is available for some tests.</p>
+      </div>
+      <div class="faq-card">
+        <b>Is the blood bank operational 24×7?</b>
+        <p class="muted" style="margin-top:6px">Yes — our blood bank is open 24×7 for emergency transfusions and component availability.</p>
+      </div>
+      <div class="faq-card">
+        <b>Do relatives get food in the canteen?</b>
+        <p class="muted" style="margin-top:6px">Yes — relatives can buy meals at standard rates. Admitted patients receive medically prescribed meals free as per policy.</p>
+      </div>
+      <div class="faq-card">
+        <b>Are medicines available for long-term refill?</b>
+        <p class="muted" style="margin-top:6px">Yes — our pharmacy offers monthly refill packs and delivery to admitted patients. Senior citizen discounts apply.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+   CONTACT SECTION
+   ====================================================== -->
+<section id="contact" class="section">
+  <div class="container" style="padding:0">
+    <div class="section-title"><i class="fa-solid fa-phone" style="color:var(--primary)"></i>&nbsp; Contact & Hours</div>
+
+    <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px">
+      <div style="flex:1;background:var(--light-bg);padding:18px;border-radius:12px;box-shadow:var(--shadow-md)">
+        <h3 style="color:var(--secondary)">Contact</h3>
+        <p class="muted">Alpha Hospital, Alpha Health Avenue, Pune, Maharashtra</p>
+        <p class="muted">Phone: +91 98765 43210 | Email: contact@alphahospital.com</p>
+        <div style="margin-top:8px">
+          <a href="appointment.html" style="background:var(--gradient);color:white;padding:10px 12px;border-radius:10px;text-decoration:none">Book Appointment</a>
+        </div>
+      </div>
+
+      <div style="width:340px;background:white;padding:18px;border-radius:12px;box-shadow:var(--shadow-md)">
+        <h4 style="color:var(--secondary)">Opening Hours</h4>
+        <div style="margin-top:8px;color:var(--muted)">
+          <div>OPD: 9 AM – 6 PM (Mon–Sat)</div>
+          <div>Emergency: 24×7</div>
+          <div>Pharmacy: 7 AM – 10 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- spacer -->
+<div style="height:38px"></div>
+
+<!-- ======================================================
+   Modal markup for lab details
+   ====================================================== -->
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="modalClose" aria-label="Close modal">&times;</button>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px">
+        <img id="modalImg" src="" alt="" style="width:100%;height:260px;object-fit:cover;border-radius:10px">
+      </div>
+      <div style="flex:1;min-width:260px">
+        <h2 id="modalTitle" style="color:var(--secondary)"></h2>
+        <p id="modalDesc" style="color:var(--muted);margin-top:8px"></p>
+        <div style="margin-top:12px"><b>OPD Timing:</b> <span id="modalTiming"></span></div>
+        <div style="margin-top:6px"><b>Specialist:</b> <span id="modalSpecialist"></span></div>
+
+        <div style="margin-top:14px">
+          <a id="modalBook" href="appointment.html" style="background:var(--primary);color:white;padding:10px 12px;border-radius:10px;text-decoration:none">Book Test</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- back to top -->
+<div class="back-top" id="backTop" title="Back to top"><i class="fa-solid fa-chevron-up"></i></div>
+
+<footer>
+  <div class="footer-social">
+    <a href="#" class="linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="#" class="instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="mailto:example@gmail.com" class="mail"><i class="fa-solid fa-envelope"></i></a>
+    <a href="https://wa.me/91XXXXXXXXXX" class="whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="#" class="facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" class="youtube"><i class="fa-brands fa-youtube"></i></a>
+  </div>
+
+  <p>© 2025 Alpha Hospital | All Rights Reserved</p>
+</footer>
+
+<!-- ======================================================
+   JavaScript: interactions - mobile nav, dropdown, modal, search, filter
+   ====================================================== -->
+<script>
+/* MOBILE NAV TOGGLE */
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+
+menuToggle.addEventListener("click", () => {
+  navMenu.classList.toggle("active");
+
+if (navMenu.classList.contains("active")) {
+    menuToggle.textContent = "✕";
+    menuToggle.classList.add("active");
+} else {
+    menuToggle.textContent = "☰";
+    menuToggle.classList.remove("active");
+}
+
+});
+
+
+/* PROFILE DROPDOWN */
+const profileIcon = document.getElementById("profileIcon");
+const profileDropdown = document.getElementById("profileDropdown");
+profileIcon && profileIcon.addEventListener("click", (e) => {
+  e.stopPropagation();
+  profileDropdown.style.display = profileDropdown.style.display === "flex" ? "none" : "flex";
+});
+document.addEventListener("click", (e) => {
+  if (!profileIcon.contains(e.target) && !profileDropdown.contains(e.target)) {
+    profileDropdown.style.display = "none";
+  }
+});
+
+/* SUB NAV ACTIVE STATE */
+const subLinks = document.querySelectorAll('.sub-nav a');
+const sections = {
+  labs: document.getElementById('labs'),
+  medical: document.getElementById('medical'),
+  canteen: document.getElementById('canteen'),
+  faq: document.getElementById('faq'),
+  contact: document.getElementById('contact')
+};
+function updateActiveSubNav(){
+  const offset = window.scrollY + 120;
+  let activeKey = 'labs';
+  for(const key in sections){
+    const el = sections[key];
+    if(!el) continue;
+    if(el.offsetTop <= offset) activeKey = key;
+  }
+  subLinks.forEach(a=> a.classList.remove('active'));
+  const link = document.querySelector(`.sub-nav a[href="#${activeKey}"]`);
+  if(link) link.classList.add('active');
+}
+window.addEventListener('scroll', updateActiveSubNav);
+updateActiveSubNav();
+
+/* SMOOTH SCROLL for sub nav */
+document.querySelectorAll('.sub-nav a').forEach(a=>{
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    history.replaceState(null,null,'#'+id);
+  });
+});
+
+/* LAB MODAL */
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modalImg = document.getElementById('modalImg');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const modalTiming = document.getElementById('modalTiming');
+const modalSpecialist = document.getElementById('modalSpecialist');
+const modalClose = document.getElementById('modalClose');
+
+document.querySelectorAll('.btn-more').forEach(btn=>{
+  btn.addEventListener('click', () => {
+    try{
+      const data = JSON.parse(btn.getAttribute('data-modal'));
+      modalImg.src = data.img || '';
+      modalTitle.innerText = data.title || '';
+      modalDesc.innerText = data.desc || '';
+      modalTiming.innerText = data.timing || '';
+      modalSpecialist.innerText = data.specialist || '';
+      modalBackdrop.style.display = 'flex';
+      modalBackdrop.setAttribute('aria-hidden','false');
+      // trap focus? minimal
+      modalClose.focus();
+    }catch(err){
+      console.error(err);
+    }
+  });
+});
+
+modalClose.addEventListener('click', closeModal);
+modalBackdrop.addEventListener('click', (e)=>{
+  if(e.target === modalBackdrop) closeModal();
+});
+function closeModal(){
+  modalBackdrop.style.display = 'none';
+  modalBackdrop.setAttribute('aria-hidden','true');
+}
+
+/* SEARCH & FILTER for LABS */
+const labSearch = document.getElementById('labSearch');
+const filterType = document.getElementById('filterType');
+const labsGrid = document.getElementById('labsGrid');
+
+function filterLabs(){
+  const q = (labSearch.value||'').trim().toLowerCase();
+  const type = (filterType.value||'all');
+  const cards = Array.from(labsGrid.querySelectorAll('.lab-card'));
+  cards.forEach(card=>{
+    const name = (card.dataset.name||'').toLowerCase();
+    const t = card.dataset.type || 'all';
+    const desc = (card.querySelector('.lab-desc') && card.querySelector('.lab-desc').innerText.toLowerCase()) || '';
+    const matchQ = !q || name.includes(q) || desc.includes(q);
+    const matchType = (type === 'all') || (t === type);
+    card.style.display = (matchQ && matchType) ? 'flex' : 'none';
+  });
+}
+labSearch && labSearch.addEventListener('input', filterLabs);
+filterType && filterType.addEventListener('change', filterLabs);
+
+/* BACK TO TOP */
+const backTop = document.getElementById('backTop');
+backTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+window.addEventListener('scroll', ()=> {
+  if(window.scrollY > 400) backTop.style.display = 'flex';
+  else backTop.style.display = 'none';
+});
+
+/* Accessibility: close modal with Escape */
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape') {
+    if(modalBackdrop.style.display === 'flex') closeModal();
+  }
+});
+
+/* lazy loading for performance */
+document.querySelectorAll('img').forEach(img => {
+  if(!img.hasAttribute('loading')) img.setAttribute('loading','lazy');
+});
+
+/* simple click analytics in localStorage */
+document.querySelectorAll('.lab-card .btn-more').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const name = btn.closest('.lab-card').dataset.name || 'unknown';
+    try{
+      const stats = JSON.parse(localStorage.getItem('labViews')||'{}');
+      stats[name] = (stats[name]||0)+1;
+      localStorage.setItem('labViews', JSON.stringify(stats));
+    }catch(e){}
+  });
+});
+
+/* On page load, if there's a hash, scroll to the section (small delay for sticky header) */
+window.addEventListener('load', ()=> {
+  if(location.hash){
+    const id = location.hash.slice(1);
+    const el = document.getElementById(id);
+    if(el) setTimeout(()=> el.scrollIntoView({behavior:'smooth', block:'start'}), 200);
+  }
+});
+</script>
+
+</body>
+</html>

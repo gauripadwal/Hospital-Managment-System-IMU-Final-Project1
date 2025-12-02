@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Alpha Hospital — Admin Panel</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root{
+    --primary: #37b36b;       /* light green */
+    --primary-600:#2e8a4f;
+    --accent: #eaf8ee;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --glass: rgba(255,255,255,0.85);
+    --shadow: 0 8px 24px rgba(16,24,40,0.08);
+    --radius: 12px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter, "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(120deg,#e9f9ef,#cfeedd 60%);
+    color:#0f172a;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* Layout */
+  .app {
+    display:flex;
+    min-height:100vh;
+    transition: filter .25s ease, opacity .25s ease;
+  }
+
+  /* Blurred / locked state when login modal is active */
+  .locked {
+    filter: blur(6px) saturate(.98);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width:260px;
+    background:var(--primary);
+    color:white;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    transition: width .25s ease;
+  }
+  .brand {
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:6px;
+  }
+  .brand .logo {
+    width:44px;height:44px;border-radius:10px;
+    background:white;color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;
+    font-size:20px;
+  }
+  .brand h1{font-size:18px;margin:0;color:white}
+  .nav {
+    display:flex;flex-direction:column;gap:6px;margin-top:6px;
+  }
+  .nav button {
+    background:transparent;border:0;color:rgba(255,255,255,0.95);text-align:left;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600;
+    display:flex;align-items:center;gap:12px;font-size:14px;
+  }
+  .nav button.active, .nav button:hover{
+    background: rgba(255,255,255,0.12);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+  }
+  .sidebar .small {
+    font-size:12px;opacity:.95;color:rgba(255,255,255,0.92)
+  }
+  .sidebar .collapse {
+    margin-top:auto;display:flex;gap:8px;align-items:center;
+  }
+  .sidebar .collapse button {background:transparent;border:none;color:white;cursor:pointer;font-size:18px}
+
+  /* MAIN */
+  .main {
+    flex:1;padding:22px 28px;overflow:auto;
+  }
+  .topbar {
+    display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;
+  }
+  .search {
+    display:flex;gap:10px;align-items:center;background:var(--card);padding:10px;border-radius:12px;box-shadow:var(--shadow);
+  }
+  .search input{border:0;outline:none;font-size:14px;background:transparent}
+
+  /* Cards */
+  .cards{display:flex;gap:18px;flex-wrap:wrap}
+  .card{
+    background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow);min-width:210px;flex:1;
+  }
+  .card h3{margin:0;font-size:14px;color:var(--muted)}
+  .card .big{font-size:28px;font-weight:700;color:var(--primary-600);margin-top:6px}
+
+  /* Section container */
+  .panel{margin-top:18px;background:var(--glass);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+  .panel h2{margin:0 0 12px 0;color:var(--primary-600)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+
+  /* Forms & tables */
+  .form-row{display:flex;gap:10px;flex-wrap:wrap}
+  .input, textarea, select {
+    padding:10px;border-radius:10px;border:1px solid #e6f0ea;background:white;min-width:0;font-size:14px;width:100%;
+  }
+  textarea{min-height:110px;resize:vertical}
+  label{font-size:13px;color:#164d2e;font-weight:600;margin-bottom:6px;display:block}
+  .btn{background:var(--primary);color:white;padding:10px 14px;border-radius:10px;border:0;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--primary);border:1px solid rgba(0,0,0,0.06)}
+  .btn.warn{background:#ff9800}
+  .btn.danger{background:#e63946}
+
+  table{width:100%;border-collapse:collapse;margin-top:12px;background:white;border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #f1f5f2;font-size:13px}
+  th{background:linear-gradient(90deg,var(--primary),var(--primary-600));color:white;font-weight:700}
+  .actions button{margin-right:6px;padding:6px 8px;border-radius:8px;border:0;cursor:pointer}
+
+  /* Modals */
+  .modal {
+    position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,9,10,0.4);z-index:40;
+  }
+  .modal .card{max-width:820px;width:94%}
+
+  /* Responsive */
+  @media (max-width:900px){
+    .sidebar{width:72px;padding:16px}
+    .brand h1{display:none}
+    .nav button span{display:none}
+    .card.big{font-size:22px}
+    .nav button i{margin-right:0}
+  }
+  @media (max-width:600px){
+    .app{flex-direction:column}
+    .sidebar{width:100%;display:flex;flex-direction:row;overflow:auto}
+    .main{padding:14px}
+  }
+
+  /* Tiny helper */
+  .muted{color:var(--muted);font-size:13px}
+  .pill{display:inline-block;background:#f0fff4;color:var(--primary-600);padding:6px 10px;border-radius:999px;font-weight:600}
+  .small-note{font-size:13px;color:#475569}
+
+
+/* Login Overlay */
+#loginOverlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0,0,0,0.55);
+display: flex;
+justify-content: center;
+align-items: center;
+z-index: 9999;
+backdrop-filter: blur(2px);
+}
+
+.login-box {
+background: white;
+padding: 30px;
+width: 380px;
+border-radius: 12px;
+box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+text-align: center;
+max-width:95%;
+}
+
+.login-box h2 { color: #37b36b; margin:0 0 8px 0 }
+.login-box p.sub { margin:0 0 12px 0; color:#475569; font-size:14px }
+.login-box input {
+width: 100%; padding: 10px; margin-top: 12px;
+border: 1px solid #e6e6e6; border-radius: 6px; font-size:14px;
+}
+.login-box button {
+width: 100%; padding: 12px; margin-top: 15px;
+border: none; border-radius: 8px;
+background: #37b36b; color: white; cursor: pointer;
+}
+.login-box button:hover { background: #1a7d46; }
+
+.login-box .row { display:flex; gap:8px; margin-top:12px; }
+.login-box .row button { width:auto; padding:8px 12px; }
+
+.login-box .msg { color:red; margin-top:10px; min-height:18px; }
+
+/* make overlay content nicely reachable on small screens */
+@media (max-width: 480px) {
+  .login-box { padding:20px; width: 92%; }
+  .login-box h2 { font-size:20px; }
+}
+
+/* small-screen tweaks */
+@media (max-width: 350px) {
+  .login-box { padding:16px; }
+  .login-box input { padding:8px; font-size:13px; }
+  .login-box button { padding:10px; font-size:13px; }
+}
+
+/* Focus outlines for accessibility */
+.login-box input:focus, .btn:focus {
+  outline: 3px solid rgba(55,179,107,0.18);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(55,179,107,0.06);
+}
+
+/* -------------------------------
+   MOBILE DRAWER NAVIGATION
+----------------------------------*/
+
+/* Drawer overlay */
+#drawerOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: none;
+  z-index: 900;
+}
+
+/* Hamburger button */
+.hamburger {
+  display: none;
+  background: white;
+  border: none;
+  padding: 8px 12px;
+  font-size: 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Drawer Sidebar behaviour */
+@media (max-width: 900px) {
+
+  /* Show hamburger */
+  .hamburger {
+    display: block;
+  }
+
+  /* Sidebar converted into drawer */
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    height: 100%;
+    width: 260px;
+    z-index: 9999;
+    background: var(--primary);
+    transition: left 0.3s ease;
+  }
+
+  /* Drawer open */
+  .sidebar.open {
+    left: 0;
+  }
+
+  /* Dark overlay visible when drawer opened */
+  #drawerOverlay.active {
+    display: block;
+  }
+
+  /* Main content pushed back slightly */
+  .app {
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Hide collapse button for mobile */
+  .collapse {
+    display: none !important;
+  }
+}
+
+/* ---------------------------------------------------
+   MOBILE FIXES FOR TOPBAR, BUTTONS, NAV & BRAND
+----------------------------------------------------*/
+
+@media (max-width: 768px) {
+
+  /* Topbar layout stack vertically */
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  /* Search bar full width */
+  .search {
+    width: 100%;
+  }
+
+  /* Buttons go to new line */
+  .topbar > div:last-child {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Export & Logout buttons expand */
+  #exportBtn,
+  #logoutBtn {
+    flex: 1 1 calc(50% - 10px);
+  }
+
+  /* Make admin label full width */
+  .small-note {
+    width: 100%;
+  }
+
+  /* Better spacing */
+  .main {
+    padding: 12px;
+  }
+}
+
+/* ---------------------------------------------------
+   SIDEBAR BRAND & NAV ITEMS FOR DRAWER ON MOBILE
+----------------------------------------------------*/
+
+@media (max-width: 900px) {
+
+  /* Show brand text inside drawer */
+  .sidebar .brand h1,
+  .sidebar .brand .small {
+    display: block;
+  }
+
+  /* Make brand full row */
+  .sidebar .brand {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  /* Restore nav button text inside drawer */
+  .nav button span {
+    display: inline !important;
+  }
+
+  /* Keep icons visible */
+  .nav button i {
+    margin-right: 10px;
+  }
+
+  /* Increase tappable area */
+  .nav button {
+    font-size: 16px;
+    padding: 14px 16px;
+  }
+}
+
+/* ---------------------------------------------------
+   EXTRA SMALL MOBILE (≤480px)
+----------------------------------------------------*/
+
+@media (max-width: 480px) {
+
+  /* Buttons stack vertically */
+  #exportBtn,
+  #logoutBtn {
+    flex: 1 1 100%;
+  }
+
+  /* Search bar enlarges */
+  .search input {
+    font-size: 15px;
+  }
+
+  /* Brand adjust */
+  .sidebar {
+    width: 240px;
+  }
+
+  /* Drawer button slightly bigger */
+  .hamburger {
+    padding: 10px 14px;
+    font-size: 22px;
+  }
+}
+/* Hide brand text on drawer in mobile */
+@media (max-width: 900px) {
+  .sidebar .brand h1,
+  .sidebar .brand .small {
+    display: none !important;
+  }
+
+  /* Keep only the logo visible */
+  .sidebar .brand .logo {
+    margin: 0 auto;
+  }
+}
+/* Keep Export + Logout in the same row with Hamburger */
+@media (max-width: 768px) {
+
+  .topbar {
+    flex-direction: row !important;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Put search bar on next row automatically */
+  .search {
+    order: 2;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  /* Button group stays in the same row with hamburger */
+  #exportBtn,
+  #logoutBtn {
+    flex: none;
+    width: auto;
+  }
+
+  .topbar > div:last-child {
+    display: flex;
+    gap: 8px;
+    flex-wrap: nowrap !important;
+  }
+}
+@media (max-width: 900px) {
+  #toggleSidebar {
+    display: none !important;
+  }
+}
+
+/* Hide logo & brand completely in drawer for mobile */
+@media (max-width: 900px) {
+  .sidebar .brand {
+    display: none !important;
+  }
+}
+
+/* Drawer close button (mobile only) */
+.close-drawer {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: white;
+  color: var(--primary);
+  border: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 20px;
+  z-index: 9999;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .close-drawer {
+    display: block;
+  }
+}
+/* Put SEARCH BAR on next line in mobile ONLY */
+@media (max-width: 768px) {
+
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  /* Search bar full width on NEXT row */
+  .search {
+    width: 100% !important;
+    order: 2 !important;
+  }
+
+  /* Keep hamburger + buttons in first row */
+  .topbar > div:last-child,
+  #drawerToggle {
+    order: 1 !important;
+  }
+
+  /* INPUT also full width */
+  #globalSearch {
+    width: 100% !important;
+  }
+}
+@media (max-width: 768px) {
+  .topbar { flex-direction: row !important; }
+}
+/* FORCE SEARCH BAR TO MOVE TO NEW LINE IN MOBILE */
+@media (max-width: 768px) {
+
+  /* Topbar always becomes vertical stack */
+  .topbar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  /* FORCE search bar to next row */
+  .search {
+    width: 100% !important;
+    order: 2 !important;
+  }
+
+  .search input {
+    width: 100% !important;
+  }
+
+  /* FORCE all buttons + admin name to stay in FIRST ROW */
+  .topbar-controls,
+  .topbar div:not(.search) {
+    order: 1 !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Make export + logout not shrink */
+  #exportBtn,
+  #logoutBtn {
+    flex: 0 0 auto !important;
+  }
+
+  /* Make hamburger stay at start of row */
+  #drawerToggle {
+    order: 1 !important;
+    flex: 0 0 auto;
+  }
+}
+/* ================================
+   FIX HORIZONTAL SCROLL IN MOBILE
+================================ */
+@media (max-width: 900px) {
+
+  /* Prevent ANY horizontal overflow */
+  html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Login Popup -->
+<div id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle" style="display:flex;">
+  <div class="login-box" role="document">
+    <h2 id="loginTitle">Admin Login</h2>
+    <p class="sub">Enter admin credentials to access the dashboard</p>
+    <input type="text" id="username" placeholder="Enter Username" autocomplete="username" />
+    <input type="password" id="password" placeholder="Enter Password" autocomplete="current-password" />
+    <button id="loginBtn">Login</button>
+    <div class="row" style="justify-content:space-between; margin-top:8px;">
+      <button id="demoCreds" class="btn ghost" type="button">Show Demo Credentials</button>
+      <button id="closeOverlayHint" class="btn ghost" type="button" title="Accessibility hint" style="display:none">?</button>
+    </div>
+    <p id="loginMsg" class="msg" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="app locked" id="appContainer">
+  <!-- SIDEBAR -->
+   <div id="drawerOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <button id="closeDrawer" class="close-drawer">
+  <i class="fa-solid fa-xmark"></i>
+</button>
+
+      <div class="logo">A</div> 
+      <div>
+        <h1>Alpha Admin</h1>
+        <div class="small">Hospital Management</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="active" data-view="dashboard"><i class="fa-solid fa-chart-simple"></i> <span>Dashboard</span></button>
+      <button data-view="doctors"><i class="fa-solid fa-user-doctor"></i> <span>Doctors</span></button>
+      <button data-view="departments"><i class="fa-solid fa-building-columns"></i> <span>Departments</span></button>
+      <button data-view="about"><i class="fa-solid fa-circle-info"></i> <span>About Us</span></button>
+      <button data-view="appointments"><i class="fa-solid fa-calendar-check"></i> <span>Appointments</span></button>
+      <button data-view="settings"><i class="fa-solid fa-gear"></i> <span>Settings</span></button>
+    </nav>
+
+    <div class="collapse">
+      <div class="small muted">Logged in as</div>
+      <div class="small-note" style="margin-left:auto">admin@alpha</div>
+      <button id="toggleSidebar" title="Collapse"><i class="fa-solid fa-arrow-left"></i></button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="mainContent">
+    <div class="topbar">
+      <button id="drawerToggle" class="hamburger">
+  <i class="fa-solid fa-bars"></i>
+</button>
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="globalSearch" placeholder="Search doctors, departments or appointments..." />
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="small-note">Alpha Hospital Admin</div>
+        <button class="btn" id="exportBtn"><i class="fa-solid fa-download"></i> Export</button>
+        <button class="btn ghost" id="logoutBtn" title="Logout">Logout</button>
+      </div>
+      
+
+    </div>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="view">
+      <div class="cards">
+        <div class="card">
+          <h3>Total Appointments</h3>
+          <div class="big" id="countAppointments">0</div>
+          <div class="muted">Appointments received</div>
+        </div>
+        <div class="card">
+          <h3>Total Doctors</h3>
+          <div class="big" id="countDoctors">0</div>
+          <div class="muted">Active doctors</div>
+        </div>
+        <div class="card">
+          <h3>Total Departments</h3>
+          <div class="big" id="countDepartments">0</div>
+          <div class="muted">Hospital departments</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Quick Actions</h2>
+        <div class="grid">
+          <div style="padding:12px">
+            <label>New Appointment</label>
+            <div style="display:flex;gap:8px">
+              <input class="input" id="quickName" placeholder="Patient Name" />
+              <button class="btn" id="quickAdd">Add</button>
+            </div>
+            <div class="small-note" style="margin-top:8px">Use the Appointments section to manage details.</div>
+          </div>
+
+          <div style="padding:12px">
+            <label>Import / Export</label>
+            <div style="display:flex;gap:8px">
+              <button class="btn ghost" id="importBtn">Import</button>
+              <button class="btn" id="exportAll">Export All</button>
+            </div>
+            <div class="small-note" style="margin-top:8px">JSON export of current data</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCTORS -->
+    <section id="doctors" class="view" style="display:none">
+      <div class="panel">
+        <h2>Manage Doctors</h2>
+        <div class="grid">
+          <div>
+            <form id="doctorForm" class="form">
+              <input type="hidden" id="doctorIndex">
+              <label for="d_name">Name</label>
+              <input id="d_name" class="input" placeholder="Dr. Name" required>
+
+              <label for="d_position">Position</label>
+              <input id="d_position" class="input" placeholder="Consultant / Senior Surgeon">
+
+              <label for="d_experience">Experience (years)</label>
+              <input id="d_experience" type="number" class="input" placeholder="e.g., 12">
+
+              <label for="d_expertise">Expertise</label>
+              <input id="d_expertise" class="input" placeholder="Cardiology, Interventional...">
+
+              <label for="d_education">Education</label>
+              <input id="d_education" class="input" placeholder="MBBS, MD - Cardiology...">
+
+              <label for="d_success">Success Rate (%)</label>
+              <input id="d_success" type="number" class="input" placeholder="e.g., 98">
+
+              <label for="d_cert">Certifications (comma separated)</label>
+              <input id="d_cert" class="input" placeholder="ACLs, BLS, PCI certified">
+
+              <div style="margin-top:8px;display:flex;gap:8px">
+                <button type="button" class="btn" id="saveDoctor">Save Doctor</button>
+                <button type="button" class="btn ghost" id="clearDoctor">Clear</button>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <label>Doctors List</label>
+            <div style="overflow:auto;max-height:420px">
+              <table id="doctorsTable">
+                <thead>
+                  <tr><th>Name</th><th>Position</th><th>Experience</th><th>Expertise</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPARTMENTS -->
+    <section id="departments" class="view" style="display:none">
+      <div class="panel">
+        <h2>Manage Departments</h2>
+        <div class="grid">
+          <div>
+            <form id="deptForm">
+              <input type="hidden" id="deptIndex" />
+              <label for="dept_name">Department Name</label>
+              <input id="dept_name" class="input" placeholder="Cardiology">
+
+              <label for="dept_doctors">Doctors (comma-separated names)</label>
+              <input id="dept_doctors" class="input" placeholder="Dr. A, Dr. B">
+
+              <label for="dept_facilities">Facilities (comma-separated)</label>
+              <input id="dept_facilities" class="input" placeholder="ECG, Cath Lab">
+
+              <label for="dept_avail">Availability</label>
+              <input id="dept_avail" class="input" placeholder="Mon–Sat, 9 AM–6 PM">
+
+              <div style="margin-top:8px;display:flex;gap:8px">
+                <button type="button" class="btn" id="saveDept">Save Department</button>
+                <button type="button" class="btn ghost" id="clearDept">Clear</button>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <label>Departments List</label>
+            <div style="overflow:auto;max-height:420px">
+              <table id="deptTable">
+                <thead><tr><th>Department</th><th>Doctors</th><th>Facilities</th><th>Availability</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section id="about" class="view" style="display:none">
+      <div class="panel">
+        <h2>Edit About Us</h2>
+        <div class="grid">
+          <div>
+            <label>History</label>
+            <textarea id="about_history" placeholder="Short history of the hospital"></textarea>
+
+            <label>Awards & Achievements</label>
+            <textarea id="about_awards" placeholder="Awards and recognitions"></textarea>
+
+            <label>Address</label>
+            <input id="about_address" class="input" placeholder="Full address">
+
+            <label>Mission & Vision</label>
+            <textarea id="about_mission" placeholder="Mission and vision statements"></textarea>
+
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button class="btn" id="saveAbout">Save About</button>
+              <button class="btn ghost" id="clearAbout">Clear</button>
+            </div>
+          </div>
+
+          <div>
+            <label>Preview / Current Content</label>
+            <div style="background:white;padding:12px;border-radius:10px;min-height:260px;overflow:auto">
+              <h3 id="pv_title">Alpha Hospital</h3>
+              <p id="pv_history" class="muted"></p>
+              <p id="pv_awards" class="muted"></p>
+              <p><strong>Address:</strong> <span id="pv_address"></span></p>
+              <p id="pv_mission" class="muted"></p>
+              <div style="margin-top:12px">
+                <button class="btn" id="editAboutBtn">Edit in form</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPOINTMENTS -->
+    <section id="appointments" class="view" style="display:none">
+      <div class="panel">
+        <h2>Appointments</h2>
+        <div class="grid">
+          <div>
+            <form id="apptForm">
+              <label>Patient Name</label><input id="a_name" class="input" required>
+              <label>Email</label><input id="a_email" class="input" type="email">
+              <label>Contact</label><input id="a_contact" class="input">
+              <label>Department</label>
+              <select id="a_dept" class="input"></select>
+              <label>Date</label><input id="a_date" class="input" type="date">
+              <label>Description</label><textarea id="a_desc" class="input"></textarea>
+
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button type="button" class="btn" id="saveAppt">Save Appointment</button>
+                <button type="button" class="btn ghost" id="clearAppt">Clear</button>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <label>Appointments List</label>
+            <div style="overflow:auto;max-height:420px">
+              <table id="apptTable">
+                <thead><tr><th>Name</th><th>Email</th><th>Contact</th><th>Dept</th><th>Date</th><th>Description</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS (simple) -->
+    <section id="settings" class="view" style="display:none">
+      <div class="panel">
+        <h2>Settings</h2>
+        <div class="grid">
+          <div>
+            <label>Admin Email</label>
+            <input id="adminEmail" class="input" placeholder="admin@alpha.com" />
+            <label>Default Appointment Count (for demo)</label>
+            <input id="defaultAppt" type="number" class="input" />
+            <div style="margin-top:8px"><button class="btn" id="saveSettings">Save</button></div>
+          </div>
+          <div>
+            <h3>Danger Zone</h3>
+            <p class="small-note">Reset all data stored in LocalStorage (do with caution)</p>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button class="btn warn" id="resetData">Reset All Data</button>
+              <button class="btn ghost" id="downloadJSON">Download JSON</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- MODAL (generic) -->
+<div class="modal" id="modal">
+  <div class="card">
+    <h3 id="modalTitle">Modal</h3>
+    <div id="modalBody"></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn" id="modalClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ----------------------------
+   LOCAL STORAGE KEYS & STATE
+   ---------------------------- */
+const LS_KEYS = {
+  doctors: 'alpha_doctors_v1',
+  departments: 'alpha_depts_v1',
+  about: 'alpha_about_v1',
+  appointments: 'alpha_appts_v1',
+  settings: 'alpha_settings_v1'
+};
+
+let state = {
+  doctors: JSON.parse(localStorage.getItem(LS_KEYS.doctors) || '[]'),
+  departments: JSON.parse(localStorage.getItem(LS_KEYS.departments) || '[]'),
+  about: JSON.parse(localStorage.getItem(LS_KEYS.about) || '{}'),
+  appointments: JSON.parse(localStorage.getItem(LS_KEYS.appointments) || '[]'),
+  settings: JSON.parse(localStorage.getItem(LS_KEYS.settings) || '{}')
+};
+
+/* --------- UTIL --------- */
+function saveState() {
+  localStorage.setItem(LS_KEYS.doctors, JSON.stringify(state.doctors));
+  localStorage.setItem(LS_KEYS.departments, JSON.stringify(state.departments));
+  localStorage.setItem(LS_KEYS.about, JSON.stringify(state.about));
+  localStorage.setItem(LS_KEYS.appointments, JSON.stringify(state.appointments));
+  localStorage.setItem(LS_KEYS.settings, JSON.stringify(state.settings));
+  refreshCounts();
+}
+
+function refreshCounts(){
+  document.getElementById('countDoctors').innerText = state.doctors.length;
+  document.getElementById('countDepartments').innerText = state.departments.length;
+  document.getElementById('countAppointments').innerText = state.appointments.length;
+}
+
+/* --------- NAVIGATION --------- */
+const navButtons = document.querySelectorAll('.nav button');
+const views = document.querySelectorAll('.view');
+navButtons.forEach(btn=>{
+  btn.addEventListener('click', ()=> {
+    navButtons.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const v = btn.dataset.view;
+    views.forEach(view=> view.style.display = (view.id===v ? 'block' : 'none'));
+    // when entering certain view, reload lists
+    if(v==='doctors') renderDoctors();
+    if(v==='departments') renderDepts();
+    if(v==='about') renderAboutPreview();
+    if(v==='appointments') renderAppts(), populateDeptSelect();
+  });
+});
+
+/* Sidebar collapse */
+document.getElementById('toggleSidebar').addEventListener('click', ()=>{
+  const sb = document.getElementById('sidebar');
+  sb.style.width = sb.style.width === '72px' || sb.style.width === '60px' ? '260px' : '72px';
+  // toggle icon direction
+  const btn = document.getElementById('toggleSidebar');
+  btn.querySelector('i').classList.toggle('fa-arrow-left');
+  btn.querySelector('i').classList.toggle('fa-arrow-right');
+});
+
+/* QUICK ADD APPOINTMENT */
+document.getElementById('quickAdd').addEventListener('click', ()=>{
+  const name = document.getElementById('quickName').value.trim();
+  if(!name) return alert('Enter a name');
+  state.appointments.unshift({name, email:'', contact:'', dept:'', date:new Date().toISOString().slice(0,10), desc:'Quick added'});
+  saveState();
+  renderAppts();
+  document.getElementById('quickName').value='';
+});
+
+/* ---------------- DOCTORS CRUD ---------------- */
+function renderDoctors(){
+  const tbody = document.querySelector('#doctorsTable tbody');
+  tbody.innerHTML = '';
+  state.doctors.forEach((d,i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${escapeHtml(d.name)}</td>
+      <td>${escapeHtml(d.position||'')}</td>
+      <td>${escapeHtml(d.experience||'')}</td>
+      <td>${escapeHtml(d.expertise||'')}</td>
+      <td>
+        <button class="actions edit" data-i="${i}">Edit</button>
+        <button class="actions delete" data-i="${i}" style="background:#e63946;color:white">Delete</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // attach handlers
+  document.querySelectorAll('#doctorsTable .delete').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      const i = +e.target.dataset.i;
+      if(confirm('Delete this doctor?')) {
+        state.doctors.splice(i,1);
+        saveState();
+        renderDoctors();
+      }
+    });
+  });
+  document.querySelectorAll('#doctorsTable .edit').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      const i = +e.target.dataset.i;
+      openDoctorInForm(i);
+    });
+  });
+}
+
+function openDoctorInForm(i){
+  const d = state.doctors[i];
+  document.getElementById('doctorIndex').value = i;
+  document.getElementById('d_name').value = d.name;
+  document.getElementById('d_position').value = d.position || '';
+  document.getElementById('d_experience').value = d.experience || '';
+  document.getElementById('d_expertise').value = d.expertise || '';
+  document.getElementById('d_education').value = d.education || '';
+  document.getElementById('d_success').value = d.success || '';
+  document.getElementById('d_cert').value = (d.certifications || []).join(', ');
+  // auto open doctors tab (already here)
+}
+
+document.getElementById('saveDoctor').addEventListener('click', ()=>{
+  const i = document.getElementById('doctorIndex').value;
+  const d = {
+    name: document.getElementById('d_name').value.trim(),
+    position: document.getElementById('d_position').value.trim(),
+    experience: document.getElementById('d_experience').value,
+    expertise: document.getElementById('d_expertise').value.trim(),
+    education: document.getElementById('d_education').value.trim(),
+    success: document.getElementById('d_success').value,
+    certifications: document.getElementById('d_cert').value.split(',').map(s=>s.trim()).filter(Boolean)
+  };
+  if(!d.name){ alert('Doctor name required'); return; }
+  if(i===''){
+    state.doctors.push(d);
+  } else {
+    state.doctors[+i] = d;
+  }
+  clearDoctorForm();
+  saveState();
+  renderDoctors();
+});
+
+document.getElementById('clearDoctor').addEventListener('click', clearDoctorForm);
+function clearDoctorForm(){
+  document.getElementById('doctorIndex').value='';
+  ['d_name','d_position','d_experience','d_expertise','d_education','d_success','d_cert'].forEach(id=>document.getElementById(id).value='');
+}
+
+/* ---------------- DEPARTMENTS CRUD ---------------- */
+function renderDepts(){
+  const tbody = document.querySelector('#deptTable tbody');
+  tbody.innerHTML='';
+  state.departments.forEach((d,i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${escapeHtml(d.name)}</td>
+      <td>${escapeHtml((d.doctors||[]).join(', '))}</td>
+      <td>${escapeHtml((d.facilities||[]).join(', '))}</td>
+      <td>${escapeHtml(d.availability||'')}</td>
+      <td>
+        <button class="edit" data-i="${i}">Edit</button>
+        <button class="delete" data-i="${i}" style="background:#e63946;color:white">Delete</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  document.querySelectorAll('#deptTable .delete').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      const i = +e.target.dataset.i;
+      if(confirm('Delete department?')) {
+        state.departments.splice(i,1);
+        saveState(); renderDepts(); populateDeptSelect();
+      }
+    });
+  });
+  document.querySelectorAll('#deptTable .edit').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      const i = +e.target.dataset.i;
+      openDeptInForm(i);
+    });
+  });
+}
+
+function openDeptInForm(i){
+  const d = state.departments[i];
+  document.getElementById('deptIndex').value = i;
+  document.getElementById('dept_name').value = d.name;
+  document.getElementById('dept_doctors').value = (d.doctors||[]).join(', ');
+  document.getElementById('dept_facilities').value = (d.facilities||[]).join(', ');
+  document.getElementById('dept_avail').value = d.availability || '';
+}
+
+document.getElementById('saveDept').addEventListener('click', ()=>{
+  const i = document.getElementById('deptIndex').value;
+  const d = {
+    name: document.getElementById('dept_name').value.trim(),
+    doctors: document.getElementById('dept_doctors').value.split(',').map(s=>s.trim()).filter(Boolean),
+    facilities: document.getElementById('dept_facilities').value.split(',').map(s=>s.trim()).filter(Boolean),
+    availability: document.getElementById('dept_avail').value.trim()
+  };
+  if(!d.name){ alert('Department name required'); return; }
+  if(i==='') state.departments.push(d); else state.departments[+i]=d;
+  clearDeptForm();
+  saveState();
+  renderDepts();
+  populateDeptSelect();
+});
+document.getElementById('clearDept').addEventListener('click', clearDeptForm);
+function clearDeptForm(){
+  document.getElementById('deptIndex').value='';
+  ['dept_name','dept_doctors','dept_facilities','dept_avail'].forEach(id=>document.getElementById(id).value='');
+}
+
+/* ---------------- ABOUT US ---------------- */
+function renderAboutPreview(){
+  const a = state.about || {};
+  document.getElementById('pv_history').innerText = a.history || '';
+  document.getElementById('pv_awards').innerText = a.awards || '';
+  document.getElementById('pv_address').innerText = a.address || '';
+  document.getElementById('pv_mission').innerText = a.mission || '';
+  // fill form fields
+  document.getElementById('about_history').value = a.history || '';
+  document.getElementById('about_awards').value = a.awards || '';
+  document.getElementById('about_address').value = a.address || '';
+  document.getElementById('about_mission').value = a.mission || '';
+}
+document.getElementById('saveAbout').addEventListener('click', ()=>{
+  state.about = {
+    history: document.getElementById('about_history').value.trim(),
+    awards: document.getElementById('about_awards').value.trim(),
+    address: document.getElementById('about_address').value.trim(),
+    mission: document.getElementById('about_mission').value.trim()
+  };
+  saveState(); renderAboutPreview();
+  alert('About Us updated');
+});
+document.getElementById('clearAbout').addEventListener('click', ()=>{
+  ['about_history','about_awards','about_address','about_mission'].forEach(id=>document.getElementById(id).value='');
+});
+
+/* ---------------- APPOINTMENTS ---------------- */
+function renderAppts(){
+  const tbody = document.querySelector('#apptTable tbody');
+  tbody.innerHTML='';
+  state.appointments.forEach((a,i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${escapeHtml(a.name||'')}</td>
+      <td>${escapeHtml(a.email||'')}</td>
+      <td>${escapeHtml(a.contact||'')}</td>
+      <td>${escapeHtml(a.dept||'')}</td>
+      <td>${escapeHtml(a.date||'')}</td>
+      <td>${escapeHtml(a.desc||'')}</td>
+      <td>
+        <button class="view" data-i="${i}">View</button>
+        <button class="delete" data-i="${i}" style="background:#e63946;color:white">Delete</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  document.querySelectorAll('#apptTable .delete').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      const i = +e.target.dataset.i;
+      if(confirm('Delete appointment?')) {
+        state.appointments.splice(i,1);
+        saveState(); renderAppts();
+      }
+    });
+  });
+  document.querySelectorAll('#apptTable .view').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      const i = +e.target.dataset.i;
+      const a = state.appointments[i];
+      showModal('Appointment Detail', `<p><strong>Name:</strong> ${escapeHtml(a.name||'')}</p>
+        <p><strong>Email:</strong> ${escapeHtml(a.email||'')}</p>
+        <p><strong>Contact:</strong> ${escapeHtml(a.contact||'')}</p>
+        <p><strong>Department:</strong> ${escapeHtml(a.dept||'')}</p>
+        <p><strong>Date:</strong> ${escapeHtml(a.date||'')}</p>
+        <p><strong>Description:</strong> ${escapeHtml(a.desc||'')}</p>`);
+    });
+  });
+}
+
+document.getElementById('saveAppt').addEventListener('click', ()=>{
+  const a = {
+    name: document.getElementById('a_name').value.trim(),
+    email: document.getElementById('a_email').value.trim(),
+    contact: document.getElementById('a_contact').value.trim(),
+    dept: document.getElementById('a_dept').value,
+    date: document.getElementById('a_date').value,
+    desc: document.getElementById('a_desc').value.trim()
+  };
+  if(!a.name){ alert('Name required'); return; }
+  state.appointments.unshift(a);
+  saveState();
+  clearApptForm();
+  renderAppts();
+});
+document.getElementById('clearAppt').addEventListener('click', clearApptForm);
+function clearApptForm(){
+  ['a_name','a_email','a_contact','a_dept','a_date','a_desc'].forEach(id=>document.getElementById(id).value='');
+}
+function populateDeptSelect(){
+  const sel = document.getElementById('a_dept');
+  sel.innerHTML = '<option value="">Select Department</option>';
+  state.departments.forEach(d=>{
+    const opt = document.createElement('option'); opt.value = d.name; opt.textContent = d.name;
+    sel.appendChild(opt);
+  });
+}
+
+/* -------------- SETTINGS --------------- */
+document.getElementById('saveSettings').addEventListener('click', ()=>{
+  state.settings.adminEmail = document.getElementById('adminEmail').value.trim();
+  state.settings.defaultAppt = +document.getElementById('defaultAppt').value || 0;
+  saveState();
+  alert('Settings saved');
+});
+document.getElementById('resetData').addEventListener('click', ()=>{
+  if(confirm('Reset all saved data? This cannot be undone.')){
+    localStorage.removeItem(LS_KEYS.doctors);
+    localStorage.removeItem(LS_KEYS.departments);
+    localStorage.removeItem(LS_KEYS.appointments);
+    localStorage.removeItem(LS_KEYS.about);
+    localStorage.removeItem(LS_KEYS.settings);
+    location.reload();
+  }
+});
+
+/* -------------- IMPORT / EXPORT --------------- */
+document.getElementById('exportAll').addEventListener('click', ()=>{
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'alpha_admin_export.json'; a.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById('downloadJSON').addEventListener('click', ()=>{
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'alpha_data.json'; a.click();
+  URL.revokeObjectURL(url);
+});
+
+/* simple export */
+document.getElementById('exportBtn').addEventListener('click', ()=>document.getElementById('exportAll').click());
+
+/* -------------- MODAL --------------- */
+function showModal(title, html){
+  const m = document.getElementById('modal');
+  document.getElementById('modalTitle').innerText = title;
+  document.getElementById('modalBody').innerHTML = html;
+  m.style.display = 'flex';
+}
+document.getElementById('modalClose').addEventListener('click', ()=> document.getElementById('modal').style.display='none');
+
+/* -------------- SEARCH --------------- */
+document.getElementById('globalSearch').addEventListener('input', e=>{
+  const q = e.target.value.toLowerCase().trim();
+  if(!q) { renderDoctors(); renderDepts(); renderAppts(); return; }
+  // filter doctors table
+  const dt = document.querySelector('#doctorsTable tbody');
+  dt.innerHTML = '';
+  state.doctors.filter(d=> (d.name+d.position+d.expertise).toLowerCase().includes(q))
+    .forEach((d,i)=> dt.innerHTML += `<tr><td>${escapeHtml(d.name)}</td><td>${escapeHtml(d.position)}</td><td>${escapeHtml(d.experience)}</td><td>${escapeHtml(d.expertise)}</td><td>-</td></tr>`);
+});
+
+/* -------------- HELPERS --------------- */
+function escapeHtml(s){
+  if(s===null || s===undefined) return '';
+  return String(s).replace(/[&<>"'`=\/]/g, function (c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','/':'&#x2F;','`':'&#x60;','=':'&#x3D;'}[c];
+  });
+}
+
+/* initial rendering */
+(function init(){
+  // if empty, create some starter data for demo
+  if(state.doctors.length===0){
+    state.doctors.push({name:'Dr. A. Mehta', position:'Cardiologist', experience:15, expertise:'Interventional Cardiology', education:'MBBS, MD', success:97, certifications:['BLS','ACLS']});
+    state.doctors.push({name:'Dr. S. Sharma', position:'Orthopedic Surgeon', experience:12, expertise:'Joint Replacement', education:'MBBS, MS', success:95, certifications:['AO Trauma']});
+  }
+  if(state.departments.length===0){
+    state.departments.push({name:'Cardiology', doctors:['Dr. A. Mehta'], facilities:['ECG','Cath Lab'], availability:'Mon–Sat 9 AM–6 PM'});
+    state.departments.push({name:'Orthopedics', doctors:['Dr. S. Sharma'], facilities:['OT','Physiotherapy'], availability:'Daily 9 AM–8 PM'});
+  }
+  if(state.appointments.length===0){
+    state.appointments.push({name:'Rahul Jain', email:'r.jain@mail.com', contact:'9876543210', dept:'Cardiology', date:new Date().toISOString().slice(0,10), desc:'Chest pain'});
+  }
+  saveState();
+  renderDoctors(); renderDepts(); renderAppts(); renderAboutPreview(); populateDeptSelect();
+})();
+
+/* ---------------- LOGIN / LOCKING BEHAVIOR (clean) ----------------
+   Behavior:
+   - On DOMContentLoaded: overlay is shown initially (HTML has it visible and .app has .locked)
+   - Then script checks localStorage 'isLogged':
+       - if 'true' => unlock immediately
+       - otherwise keep overlay & locked until successful login
+   - Login sets localStorage 'isLogged' = 'true' and unlocks
+   - Logout removes the flag and re-locks the UI
+------------------------------------------------------------------*/
+
+const overlay = document.getElementById('loginOverlay');
+const appContainer = document.getElementById('appContainer');
+const loginBtn = document.getElementById('loginBtn');
+const loginMsg = document.getElementById('loginMsg');
+const usernameInput = document.getElementById('username');
+const passwordInput = document.getElementById('password');
+
+function lockUI(){
+  if(!appContainer.classList.contains('locked')) appContainer.classList.add('locked');
+  overlay.style.display = 'flex';
+  setTimeout(()=> usernameInput.focus(), 80);
+}
+
+function unlockUI(){
+  appContainer.classList.remove('locked');
+  overlay.style.display = 'none';
+  setTimeout(()=> {
+    const gs = document.getElementById('globalSearch');
+    if(gs) gs.focus();
+  }, 80);
+}
+
+function initializeLoginState(){
+  // overlay is visible by default in HTML; now check stored flag
+  const isLogged = localStorage.getItem('isLogged') === 'true';
+  if(isLogged){
+    unlockUI();
+  } else {
+    lockUI();
+  }
+}
+
+// show demo creds
+document.getElementById('demoCreds').addEventListener('click', ()=> {
+  alert('Demo credentials:\n\nUsername: admin\nPassword: admin');
+});
+
+// attempt login via button or Enter
+loginBtn.addEventListener('click', attemptLogin);
+[usernameInput, passwordInput].forEach(el=>el.addEventListener('keydown', e=>{ if(e.key==='Enter') attemptLogin(); }));
+
+function attemptLogin(){
+  const user = usernameInput.value.trim();
+  const pass = passwordInput.value.trim();
+
+  if(!user || !pass){
+    loginMsg.innerText = 'Enter username and password';
+    return;
+  }
+
+  // demo check
+  if(user === 'admin' && pass === 'admin'){
+    localStorage.setItem('isLogged', 'true');   // persist login across refresh
+    loginMsg.innerText = '';
+    unlockUI();
+  } else {
+    loginMsg.innerText = 'Invalid Credentials!';
+    const box = document.querySelector('.login-box');
+    box.style.transform = 'translateX(-6px)';
+    setTimeout(()=> box.style.transform = 'translateX(6px)', 80);
+    setTimeout(()=> box.style.transform = '', 160);
+  }
+}
+
+window.onload = function () {
+    localStorage.removeItem('isLogged');
+  usernameInput.value = '';
+  passwordInput.value = '';
+  loginMsg.innerText = '';
+  lockUI();
+};
+
+// logout handler
+document.getElementById('logoutBtn').addEventListener('click', ()=>{
+  localStorage.removeItem('isLogged');
+  usernameInput.value = '';
+  passwordInput.value = '';
+  loginMsg.innerText = '';
+  lockUI();
+});
+
+// prevent clicking overlay to dismiss
+overlay.addEventListener('click', (e)=>{ if(e.target === overlay){ loginMsg.innerText = 'Please login to access the admin panel'; usernameInput.focus(); } });
+
+// focus trap while overlay visible (basic)
+document.addEventListener('focus', function(e){
+  if (overlay.style.display === 'flex' && !overlay.contains(e.target)) {
+    e.stopPropagation();
+    usernameInput.focus();
+  }
+}, true);
+
+// initialize when DOM ready
+document.addEventListener('DOMContentLoaded', initializeLoginState);
+
+/* ----------------------------
+   MOBILE DRAWER JS
+----------------------------- */
+
+const drawerToggle = document.getElementById('drawerToggle');
+const drawerSidebar = document.getElementById('sidebar');
+const drawerOverlay = document.getElementById('drawerOverlay');
+
+// Open drawer
+drawerToggle.addEventListener('click', () => {
+  drawerSidebar.classList.add("open");
+  drawerOverlay.classList.add("active");
+});
+
+// Close drawer when overlay clicked
+drawerOverlay.addEventListener('click', () => {
+  drawerSidebar.classList.remove("open");
+  drawerOverlay.classList.remove("active");
+});
+
+// Close drawer on nav item click
+document.querySelectorAll('.nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    drawerSidebar.classList.remove("open");
+    drawerOverlay.classList.remove("active");
+  });
+});
+
+// Close drawer using the X button
+document.getElementById('closeDrawer').addEventListener('click', () => {
+  drawerSidebar.classList.remove("open");
+  drawerOverlay.classList.remove("active");
+});
+
+
+</script>
+</body>
+</html>

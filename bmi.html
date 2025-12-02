@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BMI Calculator | Alpha Hospital</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+  :root{
+    --primary:#37b36b;
+    --secondary:#1a7d46;
+    --accent:#b9f6ca;
+    --light-bg:#e9f9ef;
+  }
+
+  /* Body & sticky footer setup */
+  html,body{height:100%;margin:0;padding:0}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(120deg,#e9f9ef,#c1f0d6);
+    display:flex;
+    flex-direction:column;
+    color:#0f172a;
+  }
+  .main-content{flex:1}
+
+  /* Header / Nav */
+  header{position:sticky;top:0;background:rgba(255,255,255,0.18);backdrop-filter: blur(12px);box-shadow:0 3px 12px rgba(0,0,0,0.12);z-index:100}
+/* ============================
+        NAVIGATION BAR
+============================ */
+header {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+  z-index: 999;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 50px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo span {
+  font-size: 32px;
+  color: red;
+  font-weight: bold;
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--secondary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* Profile Icon */
+.profile-icon {
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--secondary);
+}
+
+/* Dropdown Menu */
+.profile-dropdown {
+  position: absolute;
+  top: 60px;
+  right: 50px;
+  background: white;
+  width: 160px;
+  border-radius: 12px;
+  box-shadow: 0px 5px 18px rgba(0,0,0,0.2);
+  display: none;
+  flex-direction: column;
+  padding: 10px 0;
+  z-index: 999;
+}
+
+.profile-dropdown a {
+  padding: 10px 18px;
+  color: var(--secondary);
+  font-size: 15px;
+  text-decoration: none;
+  display: block;
+}
+
+.profile-dropdown a:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* =========== LOGIN BOX ============ */
+.login-section {
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.login-box {
+  width: 380px;
+  background: var(--light-bg);
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  text-align: center;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+  /* Hero */
+  .hero{padding:72px 20px;text-align:center;height:180px;position:relative;background: url('BMI.png') center/cover no-repeat }
+  .hero::before{content:"";position:absolute;inset:0;background:rgba(0,163,104,0.55)}
+  .hero h2,.hero p{position:relative;color:#fff;margin:0}
+  .hero h2{font-size:36px;margin-bottom:8px}
+
+  /* Calculator container */
+  .bmi-container{
+    max-width:980px;margin:32px auto;padding:26px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(7,20,10,0.06)
+  }
+  .bmi-container h3{color:var(--secondary);margin:0 0 14px 0;text-align:center}
+ .gender-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+  align-items: center;
+margin-left: 360px;
+}
+
+.gender-option {
+  position: relative;
+  cursor: pointer;
+  /* margin-left: 250px; */
+}
+
+.gender-option input {
+  display: none;
+}
+
+.gender-option1 {
+  position: relative;
+  cursor: pointer;
+  /* margin-left: 250px; */
+}
+
+.gender-option1 input {
+  display: none;
+}
+
+.gender-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 2px solid rgba(0,0,0,0.08);
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(5px);
+  transition: 0.3s;
+  font-weight: 600;
+  color: var(--primary-600);
+}
+
+.gender-content i {
+  font-size: 20px;
+}
+
+.gender-option input:checked + .gender-content {
+  border-color: var(--primary);
+  background: rgba(55,179,107,0.12);
+  box-shadow: 0 0 12px rgba(55,179,107,0.25);
+  color: var(--primary-600);
+  transform: translateY(-2px);
+}
+.gender-option1 input:checked + .gender-content {
+  border-color: var(--primary);
+  background: rgba(55,179,107,0.12);
+  box-shadow: 0 0 12px rgba(55,179,107,0.25);
+  color: var(--primary-600);
+  transform: translateY(-2px);
+}
+
+  .system-switch{display:flex;gap:10px;justify-content:center;margin-bottom:16px}
+  .system-switch button{padding:10px 16px;border-radius:10px;border:0;background:var(--primary);color:#fff;cursor:pointer}
+  .system-switch button.secondary{background:#fff;color:var(--primary);border:1px solid #dff6e6}
+  .system-switch button:focus{outline:2px solid rgba(0,0,0,0.06)}
+
+  .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
+  .form-grid.single{grid-template-columns:1fr}
+  .form-grid input, .form-grid select{padding:12px;border-radius:10px;border:1px solid #cfeee0;font-size:15px}
+
+  .calculate-btn{width:100%;padding:14px;border-radius:10px;border:0;background:var(--primary);color:#fff;font-size:16px;cursor:pointer;margin-top:8px}
+  .calculate-btn:hover{background:var(--secondary)}
+
+  /* Result & Report */
+  #resultBox{display:none;margin-top:18px;padding:16px;border-radius:12px;background:linear-gradient(90deg,#f0fff4,#eaf9ee)}
+  #resultBox h4{margin:0 0 8px 0;color:var(--secondary)}
+  .report-box{display:none;margin-top:18px;background:#fff;padding:18px;border-radius:12px;box-shadow:0 8px 24px rgba(7,20,10,0.04)}
+  .report-grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+  .report-left h3{margin-top:0;color:var(--secondary)}
+  .report-section{margin-bottom:12px}
+  .plan-list{display:flex;flex-direction:column;gap:8px}
+  .plan-item{display:flex;gap:12px;align-items:flex-start;background:#f7fff7;padding:10px;border-radius:10px}
+  .plan-item i{font-size:20px;color:var(--primary);min-width:26px}
+  .small-muted{color:#64748b;font-size:13px;margin-top:6px}
+
+  /* Chart canvas */
+  .chart-card{background:linear-gradient(90deg,#f8fffb,#effef3);padding:12px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+
+  /* Footer */
+   footer {
+  background-color: #00a368;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+  margin-top: 70px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+.footer-social {
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.footer-social a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #00a368;
+  font-size: 20px;
+  text-decoration: none;
+  transition: 0.3s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Hover Effect */
+.footer-social a:hover {
+  transform: translateY(-6px) scale(1.1);
+  background: var(--accent);
+  color: var(--secondary);
+  box-shadow: 0 8px 18px rgba(0, 128, 64, 0.35);
+}
+
+/* Color accents per platform */
+.footer-social .instagram:hover { background: #ff9a9e; }
+.footer-social .facebook:hover { background: #1877f2; color: white; }
+.footer-social .linkedin:hover { background: #0a66c2; color: white; }
+.footer-social .whatsapp:hover { background: #25D366; color: white; }
+.footer-social .mail:hover { background: #ffcc00; }
+.footer-social .youtube:hover { background: #ff0000; color: white; }
+
+/* Responsive */
+@media(max-width:900px){
+  nav { padding: 12px 20px; }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: white;
+    flex-direction: column;
+    justify-content: center;
+    transition: 0.4s;
+  }
+
+  .nav-links.active { right: 0; }
+
+  .menu-toggle {
+    display: block;
+    font-size: 32px;
+    cursor: pointer;
+  }
+
+  /* Adjust dropdown for mobile */
+  .profile-dropdown {
+    right: 20px;
+    top: 80px;
+  }
+}
+
+/* FIX: Show Cross (✕) Properly in Mobile Drawer */
+@media (max-width: 900px) {
+  .menu-toggle {
+    position: absolute;
+    right: 20px;
+    top: 18px;
+    z-index: 2000;
+    color: var(--secondary);
+  }
+
+  /* ensure toggle icon stays above sidebar */
+  .menu-toggle.active {
+    color: var(--secondary);
+  }
+
+  /* Fix icon color when showing cross */
+  .menu-toggle::before {
+    font-size: 32px;
+  }
+}
+
+/* ================================
+   FIX HORIZONTAL SCROLL IN MOBILE
+================================ */
+@media (max-width: 900px) {
+
+  /* Prevent ANY horizontal overflow */
+  html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+  }
+}
+
+/* FIX GENDER RADIO BUTTON OVERFLOW ON MOBILE */
+@media (max-width: 600px) {
+
+  .gender-row {
+     /* IMPORTANT FIX */
+    width: 100%;
+    justify-content: center;
+    gap: 0px;
+    /* margin-left: -500px;  */
+  }
+
+  .gender-option {
+    width: 38% !important;     /* FITS SCREEN */
+    box-sizing: border-box; 
+    margin-left: 40px;   
+  }
+
+  .gender-option1 {
+    width: 38% !important;     /* FITS SCREEN */
+    box-sizing: border-box; 
+    margin-left: -750px;   
+  }
+  .gender-content {
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    border-radius: 10px;
+  }
+
+  .gender-content i {
+    font-size: 22px;
+  }
+
+  .gender-content span {
+    font-size: 14px;
+  }
+
+  .gender-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* MOBILE VIEW – Chart card should appear LAST */
+@media (max-width: 600px) {
+
+  .resultBox {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .chart-card {
+    order: 99;  
+   margin-top: 850px;
+   margin-left: -200px;
+  }
+}
+
+
+</style>
+</head>
+<body>
+
+<header>
+  
+<nav>
+    <div class="logo"><span>+</span><h1>Alpha Hospital</h1></div>
+
+    <div class="nav-links" id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="doctor.html">Doctors</a>
+      <a href="appointment.html">Appointments</a>
+      <a href="department.html">Departments</a>
+      <a href="aboutUs.html">About Us</a>
+      <a href="bmi.html">BMI</a>
+<a href="service.html">Service</a>
+ <a href="admin.html"><i class="fa-solid fa-screwdriver-wrench profile-icon" ></i>
+</a>
+
+      <!-- Profile Icon -->
+      <i class="fa-solid fa-user profile-icon" id="profileIcon"></i>
+    </div>
+
+    <div class="menu-toggle" id="menuToggle">☰</div>
+  </nav>
+</header>
+
+<!-- Profile Dropdown -->
+<div class="profile-dropdown" id="profileDropdown">
+  <a href="registration.html">Registration</a>
+  <a href="login.html">Login</a>
+</div>
+
+<div class="main-content">
+
+  <section class="hero">
+    <h2>Body Mass Index (BMI) Calculator</h2>
+    <p>Metric & Standard systems — Gender aware recommendations</p>
+  </section>
+
+  <main class="bmi-container" aria-live="polite">
+    <h3>Check your BMI & personalised plan</h3>
+
+    <!-- Gender -->
+    <div class="gender-row" role="radiogroup" aria-label="Gender selection">
+    
+    <label class="gender-option1">
+        <input type="radio" name="gender" value="male" id="genderMale">
+        <div class="gender-content">
+            <i class="fa-solid fa-mars"></i>
+            <span>Male</span>
+        </div>
+    </label>
+
+    <label class="gender-option">
+        <input type="radio" name="gender" value="female" id="genderFemale">
+        <div class="gender-content">
+            <i class="fa-solid fa-venus"></i>
+            <span>Female</span>
+        </div>
+    </label>
+
+</div>
+
+
+    <!-- System switch -->
+    <div class="system-switch" role="tablist" aria-label="Measurement system">
+      <button id="btnMetric" onclick="setSystem('metric')" class="">Metric (cm / kg)</button>
+      <button id="btnStandard" onclick="setSystem('standard')" class="secondary">Standard (ft/in / lbs)</button>
+    </div>
+
+    <!-- Metric -->
+    <div id="metricSystem">
+      <div class="form-grid">
+        <input id="heightCM" type="number" placeholder="Height (cm)" min="50" max="300" />
+        <input id="weightKG" type="number" placeholder="Weight (kg)" min="10" max="500" />
+      </div>
+    </div>
+
+    <!-- Standard -->
+    <div id="standardSystem" style="display:none">
+      <div class="form-grid">
+        <input id="heightFT" type="number" placeholder="Height (ft)" min="3" max="8" />
+        <input id="heightIN" type="number" placeholder="Height (in)" min="0" max="11" />
+      </div>
+      <div class="form-grid single">
+        <input id="weightLBS" type="number" placeholder="Weight (lbs)" min="20" max="1100" />
+      </div>
+    </div>
+
+    <button class="calculate-btn" onclick="calculateBMI()">Calculate BMI & Generate Report</button>
+
+    <!-- Result box -->
+    <div id="resultBox" role="status" aria-atomic="true" style="display:none">
+      <h4>Quick Result</h4>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <div style="min-width:160px">
+          <div style="font-size:28px;font-weight:700" id="bmiValue">BMI: --</div>
+          <div id="bmiCategory" style="font-size:16px;color:var(--secondary)"></div>
+          <div class="small-muted" id="bmiRange"></div>
+        </div>
+        <div style="flex:1" id="miniInterpret"> </div>
+      </div>
+    </div>
+
+    <!-- Full report with chart -->
+    <div class="report-box" id="reportBox" aria-hidden="true">
+      <div class="report-grid">
+        <div class="report-left">
+          <h3>Detailed Health Report</h3>
+
+          <div class="report-section">
+            <strong>Interpretation:</strong>
+            <p id="reportInterpret" class="small-muted"></p>
+          </div>
+
+          <div class="report-section">
+            <strong>Diet / Food Plan (descriptive)</strong>
+            <div id="dietList" class="plan-list"></div>
+          </div>
+
+          <div class="report-section">
+            <strong>Exercise Plan (descriptive)</strong>
+            <div id="exerciseList" class="plan-list"></div>
+          </div>
+
+          <div class="report-section">
+            <strong>Additional Notes</strong>
+            <p class="small-muted" id="additionalNotes"></p>
+          </div>
+        </div>
+
+        <div class="report-right">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="chart-card">
+              <canvas id="reportChart" width="300" height="240"></canvas>
+            </div>
+
+            <div style="background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(7,20,10,0.03)">
+              <strong>Snapshot</strong>
+              <p class="small-muted" id="snapshotText"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+</div>
+
+<footer>
+  <div class="footer-social">
+    <a href="#" class="linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="#" class="instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="mailto:example@gmail.com" class="mail"><i class="fa-solid fa-envelope"></i></a>
+    <a href="https://wa.me/91XXXXXXXXXX" class="whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="#" class="facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" class="youtube"><i class="fa-brands fa-youtube"></i></a>
+  </div>
+
+  <p>© 2025 Alpha Hospital | All Rights Reserved</p>
+</footer>
+
+<script>
+  // NAV drawer toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+    menuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+      menuToggle.textContent = navMenu.classList.contains("active") ? "✕" : "☰";
+    });
+
+  function setSystem(type){
+    document.getElementById('metricSystem').style.display = type === 'metric' ? 'block' : 'none';
+    document.getElementById('standardSystem').style.display = type === 'standard' ? 'block' : 'none';
+    // button styles
+    document.getElementById('btnMetric').classList.toggle('secondary', type !== 'metric');
+    document.getElementById('btnStandard').classList.toggle('secondary', type === 'metric');
+    currentSystem = type;
+  }
+
+  // Chart instance (global)
+  let reportChart = null;
+  function createOrUpdateChart(bmi, dietScore, exerciseScore){
+    const ctx = document.getElementById('reportChart').getContext('2d');
+    const labels = ['BMI','Diet Score','Exercise Score'];
+    const values = [bmi, dietScore, exerciseScore];
+    const bg = ['#ff9a9e','#b9f6ca','#cfeedd'];
+
+    if(reportChart) {
+      reportChart.data.datasets[0].data = values;
+      reportChart.update();
+      return;
+    }
+    reportChart = new Chart(ctx, {
+      type:'bar',
+      data:{
+        labels,
+        datasets:[{
+          label:'Health Snapshot',
+          data: values,
+          backgroundColor:bg,
+          borderRadius:6
+        }]
+      },
+      options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        scales:{
+          y:{beginAtZero:true, max: Math.max(40, Math.ceil(Math.max(...values)/10)*10)}
+        },
+        plugins:{
+          legend:{display:false},
+          tooltip:{callbacks:{
+            label: ctx => `${ctx.dataset.label || ''}: ${ctx.parsed.y}`
+          }}
+        }
+      }
+    });
+  }
+
+  let currentSystem = 'metric';
+
+  function calculateBMI(){
+    // read gender
+    const genderNode = document.querySelector('input[name="gender"]:checked');
+    if(!genderNode){
+      alert('Please select gender (Male or Female).'); return;
+    }
+    const gender = genderNode.value;
+
+    let bmi = NaN;
+    if(currentSystem === 'metric' || document.getElementById('metricSystem').style.display!=='none'){
+      const h = parseFloat(document.getElementById('heightCM').value);
+      const w = parseFloat(document.getElementById('weightKG').value);
+      if(!h || !w){ alert('Please enter height (cm) and weight (kg).'); return; }
+      bmi = +(w / ((h/100)**2));
+    } else {
+      const ft = parseFloat(document.getElementById('heightFT').value);
+      const inch = parseFloat(document.getElementById('heightIN').value)||0;
+      const lbs = parseFloat(document.getElementById('weightLBS').value);
+      if(!ft || isNaN(inch) || !lbs){ alert('Please enter height (ft/in) and weight (lbs).'); return; }
+      const totalInches = (ft * 12) + (inch);
+      bmi = +(lbs / (totalInches**2) * 703);
+    }
+
+    bmi = Math.round(bmi*10)/10; // 1 decimal
+
+    // Gender-specific interpretation & scoring
+    let category = '', interpret = '', diet = [], exercise = [], dietScore = 50, exerciseScore = 50, notes='';
+
+    if(gender === 'male'){
+      if(bmi < 18.5){
+        category = 'Underweight';
+        interpret = 'Lower-than-normal body weight; consider gradual weight gain with calorie & protein increase.';
+        diet = [
+          {icon:'fa-drumstick-bite', text:'Increase daily calories by 300–500 kcal with nutrient-dense foods.'},
+          {icon:'fa-egg', text:'High-protein meals: eggs, lean meats, legumes.'},
+          {icon:'fa-bread-slice', text:'Include whole-grain carbs and healthy fats (nuts, avocado).'}
+        ];
+        exercise = [
+          {icon:'fa-dumbbell', text:'Strength training 3x/week focusing on compound lifts.'},
+          {icon:'fa-person-running', text:'Light cardio 1–2x/week to maintain heart health.'}
+        ];
+        dietScore = 35; exerciseScore = 40;
+        notes = 'Monitor weight weekly; consult nutritionist if no progress.';
+      } else if(bmi < 25){
+        category = 'Normal';
+        interpret = 'Healthy weight for height. Maintain balanced diet and regular activity.';
+        diet = [
+          {icon:'fa-apple-whole', text:'Balanced diet: lean proteins, vegetables, whole grains.'},
+          {icon:'fa-water', text:'Stay hydrated; 2–3L water daily.'},
+          {icon:'fa-seedling', text:'Include fiber-rich foods and healthy fats.'}
+        ];
+        exercise = [
+          {icon:'fa-walking', text:'150 min moderate aerobic activity per week.'},
+          {icon:'fa-dumbbell', text:'2–3 strength sessions weekly.'}
+        ];
+        dietScore = 80; exerciseScore = 80;
+        notes = 'Keep regular checkups and maintain lifestyle.';
+      } else if(bmi < 30){
+        category = 'Overweight';
+        interpret = 'Above healthy weight — lifestyle modifications advised to reduce risk.';
+        diet = [
+          {icon:'fa-carrot', text:'Reduce refined carbs & sugary drinks; increase vegetables.'},
+          {icon:'fa-fish', text:'Lean proteins and portion control.'},
+          {icon:'fa-spoon', text:'Track calories; aim deficit of ~300–500 kcal/day.'}
+        ];
+        exercise = [
+          {icon:'fa-person-running', text:'Cardio 150–300 min/week (brisk walking/jogging).'},
+          {icon:'fa-dumbbell', text:'Strength training 2–3x/week to preserve lean mass.'}
+        ];
+        dietScore = 55; exerciseScore = 60;
+        notes = 'Start gradual weight loss program; consult dietician if required.';
+      } else {
+        category = 'Obese';
+        interpret = 'High risk category — medical/structured lifestyle program recommended.';
+        diet = [
+          {icon:'fa-notes-medical', text:'Clinical diet plan with controlled calories & medical oversight.'},
+          {icon:'fa-lemon', text:'Focus on low GI carbs, lean protein, and vegetables.'}
+        ];
+        exercise = [
+          {icon:'fa-heart', text:'Low-impact cardio daily (walking, cycling).'},
+          {icon:'fa-user-doctor', text:'Supervised exercise program as needed.'}
+        ];
+        dietScore = 30; exerciseScore = 35;
+        notes = 'Seek specialist/diabetes/cardiac risk assessment as needed.';
+      }
+    } else { // female
+      if(bmi < 18){
+        category = 'Underweight';
+        interpret = 'Lower-than-normal body weight; ensure nutrient-dense intake and monitor menstrual health.';
+        diet = [
+          {icon:'fa-bowl-food', text:'Increase calories with balanced macros; include dairy or plant proteins.'},
+          {icon:'fa-egg', text:'Protein-focused snacks (eggs, yogurt, nuts).'},
+          {icon:'fa-apple-whole', text:'Include fruits & whole grains.'}
+        ];
+        exercise = [
+          {icon:'fa-dumbbell', text:'Resistance training twice weekly.'},
+          {icon:'fa-person-running', text:'Light cardio to maintain fitness.'}
+        ];
+        dietScore = 38; exerciseScore = 45;
+        notes = 'Check for underlying causes (thyroid, eating disorders) if unexplained.';
+      } else if(bmi < 24){
+        category = 'Normal';
+        interpret = 'Good weight for height; continue balanced diet and regular activity.';
+        diet = [
+          {icon:'fa-leaf', text:'Colorful vegetables, lean proteins and healthy fats.'},
+          {icon:'fa-water', text:'Adequate hydration and fibre intake.'}
+        ];
+        exercise = [
+          {icon:'fa-walking', text:'150 min moderate aerobic activity weekly.'},
+          {icon:'fa-dumbbell', text:'Resistance sessions 2x/week.'}
+        ];
+        dietScore = 82; exerciseScore = 78;
+        notes = 'Maintain regular screening and bone health awareness.';
+      } else if(bmi < 29){
+        category = 'Overweight';
+        interpret = 'Slightly above recommended — focus on diet quality and increased activity.';
+        diet = [
+          {icon:'fa-bowl-rice', text:'Lower portion sizes and avoid sugary beverages.'},
+          {icon:'fa-fish', text:'Increase protein to improve satiety.'},
+          {icon:'fa-apple-whole', text:'High-fiber foods to support digestion.'}
+        ];
+        exercise = [
+          {icon:'fa-person-running', text:'150–300 min weekly cardio.'},
+          {icon:'fa-dumbbell', text:'Strength work to boost metabolism.'}
+        ];
+        dietScore = 58; exerciseScore = 62;
+        notes = 'Aim for gradual weight reduction of 0.5–1 kg/week.';
+      } else {
+        category = 'Obese';
+        interpret = 'Elevated health risk — structured plan with healthcare team recommended.';
+        diet = [
+          {icon:'fa-notes-medical', text:'Personalised calorie-controlled diet with professional guidance.'},
+          {icon:'fa-carrot', text:'Emphasize veggies, lean protein, minimal processed food.'}
+        ];
+        exercise = [
+          {icon:'fa-walking', text:'Start with low-impact cardio (walking, swimming).'},
+          {icon:'fa-user-doctor', text:'Supervised exercise if comorbidities exist.'}
+        ];
+        dietScore = 32; exerciseScore = 38;
+        notes = 'Consider medical evaluation for comorbidity management (BP, sugar).';
+      }
+    }
+
+    // show quick result
+    document.getElementById('resultBox').style.display = 'block';
+    document.getElementById('bmiValue').textContent = `BMI: ${bmi}`;
+    document.getElementById('bmiCategory').textContent = `${category}`;
+    document.getElementById('bmiRange').textContent = `Reference ranges differ by sex; this is a clinical screening estimate.`;
+    document.getElementById('miniInterpret').innerHTML = `<div style="font-weight:600">${interpret}</div>`;
+
+    // populate report content
+    const dietList = document.getElementById('dietList');
+    dietList.innerHTML = '';
+    diet.forEach(d => {
+      const div = document.createElement('div');
+      div.className = 'plan-item';
+      div.innerHTML = `<i class="fa-solid ${d.icon}"></i><div><strong>${d.text}</strong></div>`;
+      dietList.appendChild(div);
+    });
+
+    const exerciseList = document.getElementById('exerciseList');
+    exerciseList.innerHTML = '';
+    exercise.forEach(e => {
+      const div = document.createElement('div');
+      div.className = 'plan-item';
+      div.innerHTML = `<i class="fa-solid ${e.icon}"></i><div><strong>${e.text}</strong></div>`;
+      exerciseList.appendChild(div);
+    });
+
+    document.getElementById('reportInterpret').textContent = interpret;
+    document.getElementById('additionalNotes').textContent = notes;
+    document.getElementById('snapshotText').textContent = `Sex: ${gender.toUpperCase()} • BMI: ${bmi} • Category: ${category}`;
+
+    // show report
+    document.getElementById('reportBox').style.display = 'block';
+    document.getElementById('reportBox').setAttribute('aria-hidden','false');
+
+    // create/update chart (dietScore/exerciseScore normalized to same scale as BMI)
+    // keep BMI on relative scale: scale BMI to 0-40 for viewing; diet/exercise score are 0-100 so scale to 0-40
+    const bmiForChart = Math.min(Math.round(bmi), 40);
+    const dietScaled = Math.round(dietScore / 100 * 40);
+    const exerciseScaled = Math.round(exerciseScore / 100 * 40);
+    createOrUpdateChart(bmiForChart, dietScaled, exerciseScaled);
+
+    // smooth scroll to report
+    setTimeout(()=> {
+      document.getElementById('reportBox').scrollIntoView({behavior:'smooth', block:'center'});
+    }, 150);
+  }
+
+  // init default
+  setSystem('metric');
+
+
+/* Profile Dropdown */
+const profileIcon = document.getElementById("profileIcon");
+const profileDropdown = document.getElementById("profileDropdown");
+
+profileIcon.addEventListener("click", () => {
+  profileDropdown.style.display =
+    profileDropdown.style.display === "flex" ? "none" : "flex";
+});
+
+/* Hide dropdown when clicking outside */
+document.addEventListener("click", (e) => {
+  if (!profileIcon.contains(e.target) && !profileDropdown.contains(e.target)) {
+    profileDropdown.style.display = "none";
+  }
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpha Hospital - Appointment</title>
+
+<!-- Google Fonts + Icons -->
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --primary: #00a368;
+  --secondary: #0c7738;
+  --gradient: linear-gradient(135deg, #00a368, #38ef7d);
+  --light-bg: rgba(255, 255, 255, 0.6);
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #e9f9ef, #c1f0d6);
+  color: #084f2a;
+  overflow-x: hidden;
+}
+
+/* ===== Header ===== */
+header {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+  z-index: 999;
+}
+/* ============================
+        NAVIGATION BAR
+============================ */
+header {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+  z-index: 999;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 50px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo span {
+  font-size: 32px;
+  color: red;
+  font-weight: bold;
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--secondary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* Profile Icon */
+.profile-icon {
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--secondary);
+}
+
+/* Dropdown Menu */
+.profile-dropdown {
+  position: absolute;
+  top: 60px;
+  right: 50px;
+  background: white;
+  width: 160px;
+  border-radius: 12px;
+  box-shadow: 0px 5px 18px rgba(0,0,0,0.2);
+  display: none;
+  flex-direction: column;
+  padding: 10px 0;
+  z-index: 999;
+}
+
+.profile-dropdown a {
+  padding: 10px 18px;
+  color: var(--secondary);
+  font-size: 15px;
+  text-decoration: none;
+  display: block;
+}
+
+.profile-dropdown a:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* =========== LOGIN BOX ============ */
+.login-section {
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.login-box {
+  width: 380px;
+  background: var(--light-bg);
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  text-align: center;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* Hero Section with Blur Background Image */
+.hero {
+  position: relative;
+  color: white;
+  text-align: center;
+  padding: 120px 20px;
+  background: url('book_appointment_1.jpg.png') center/cover no-repeat;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(0,163,104,0.7), rgba(8,79,42,0.6));
+  /* backdrop-filter: blur(0.5px); */
+  z-index: 0;
+}
+.hero h2, .hero p {
+  position: relative;
+  z-index: 1;
+}
+.hero h2 {
+  font-size: 40px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+.hero p {
+  font-size: 18px;
+  font-weight: 400;
+  color: #e8fdf1;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* ===== Compact Sections ===== */
+.section {
+  padding: 40px 20px;
+  text-align: center;
+}
+.section h2 {
+  font-size: 24px;
+  color: var(--secondary);
+  margin-bottom: 25px;
+  position: relative;
+}
+.section h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--primary);
+  margin: 10px auto 0;
+  border-radius: 5px;
+}
+
+/* ===== Process Cards ===== */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+.step {
+  width: 230px;
+  background: var(--light-bg);
+  backdrop-filter: blur(8px);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  cursor: pointer;
+}
+.step i {
+  font-size: 32px;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+.step h3 {
+  color: var(--secondary);
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+.step p {
+  font-size: 14px;
+}
+.step:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0,163,104,0.3);
+}
+.step.active {
+  background: var(--gradient);
+  color: white;
+  transform: scale(1.05);
+}
+.step.active i {
+  color: white;
+}
+
+/* ===== Rules Section ===== */
+.rules {
+  background: var(--light-bg);
+  width: 90%;
+  margin: 40px auto;
+  border-radius: 20px;
+  padding: 30px 40px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  line-height: 1.7;
+}
+.rules h2 {
+  font-size: 22px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.rules ul {
+  text-align: left;
+  font-size: 15px;
+  list-style: none;
+  padding-left: 0;
+}
+.rules li {
+  margin-bottom: 14px;
+}
+.rules li i {
+  color: var(--primary);
+  margin-right: 10px;
+}
+
+/* ===== Timetable ===== */
+table {
+  width: 90%;
+  margin: 20px auto;
+  border-collapse: collapse;
+  background: rgba(255,255,255,0.8);
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 15px;
+}
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #ccc;
+}
+th {
+  background: var(--secondary);
+  color: white;
+}
+tr:hover {
+  background: rgba(0,163,104,0.1);
+}
+
+/* ===== Appointment Form ===== */
+.appointment-form {
+  width: 85%;
+  margin: 50px auto;
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 40px 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.appointment-form h2 {
+  font-size: 24px;
+  color: var(--secondary);
+  margin-bottom: 25px;
+  position: relative;
+}
+.appointment-form h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: var(--primary);
+  margin: 10px auto 0;
+  border-radius: 5px;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 450px;
+  margin: auto;
+}
+input, select, textarea {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 6px rgba(0,163,104,0.3);
+}
+button {
+  background: var(--gradient);
+  border: none;
+  color: white;
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(0,163,104,0.4);
+}
+
+/* ===== Modal ===== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: white;
+  padding: 20px 30px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0,163,104,0.3);
+}
+.modal-content h3 {
+  color: var(--secondary);
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+  footer {
+  background-color: #00a368;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+  margin-top: 70px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+.footer-social {
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.footer-social a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #00a368;
+  font-size: 20px;
+  text-decoration: none;
+  transition: 0.3s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Hover Effect */
+.footer-social a:hover {
+  transform: translateY(-6px) scale(1.1);
+  background: var(--accent);
+  color: var(--secondary);
+  box-shadow: 0 8px 18px rgba(0, 128, 64, 0.35);
+}
+
+/* Color accents per platform */
+.footer-social .instagram:hover { background: #ff9a9e; }
+.footer-social .facebook:hover { background: #1877f2; color: white; }
+.footer-social .linkedin:hover { background: #0a66c2; color: white; }
+.footer-social .whatsapp:hover { background: #25D366; color: white; }
+.footer-social .mail:hover { background: #ffcc00; }
+.footer-social .youtube:hover { background: #ff0000; color: white; }
+
+/* ===== Responsive ===== */
+/* Responsive */
+@media(max-width:900px){
+  nav { padding: 12px 20px; }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: white;
+    flex-direction: column;
+    justify-content: center;
+    transition: 0.4s;
+  }
+
+  .nav-links.active { right: 0; }
+
+  .menu-toggle {
+    display: block;
+    font-size: 32px;
+    cursor: pointer;
+  }
+
+  /* Adjust dropdown for mobile */
+  .profile-dropdown {
+    right: 20px;
+    top: 80px;
+  }
+}
+
+/* FIX: Show Cross (✕) Properly in Mobile Drawer */
+@media (max-width: 900px) {
+  .menu-toggle {
+    position: absolute;
+    right: 20px;
+    top: 18px;
+    z-index: 2000;
+    color: var(--secondary);
+  }
+
+  /* ensure toggle icon stays above sidebar */
+  .menu-toggle.active {
+    color: var(--secondary);
+  }
+
+  /* Fix icon color when showing cross */
+  .menu-toggle::before {
+    font-size: 32px;
+  }
+}
+
+/* ================================
+   FIX HORIZONTAL SCROLL IN MOBILE
+================================ */
+@media (max-width: 900px) {
+
+  /* Prevent ANY horizontal overflow */
+  html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+ <nav>
+    <div class="logo"><span>+</span><h1>Alpha Hospital</h1></div>
+
+    <div class="nav-links" id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="doctor.html">Doctors</a>
+      <a href="appointment.html">Appointments</a>
+      <a href="department.html">Departments</a>
+      <a href="aboutUs.html">About Us</a>
+      <a href="bmi.html">BMI</a>
+<a href="service.html">Service</a>
+ <a href="admin.html"><i class="fa-solid fa-screwdriver-wrench profile-icon" ></i>
+</a>
+
+      <!-- Profile Icon -->
+      <i class="fa-solid fa-user profile-icon" id="profileIcon"></i>
+    </div>
+
+    <div class="menu-toggle" id="menuToggle">☰</div>
+  </nav>
+</header>
+
+<!-- Profile Dropdown -->
+<div class="profile-dropdown" id="profileDropdown">
+  <a href="registration.html">Registration</a>
+  <a href="login.html">Login</a>
+</div>
+
+<section class="hero">
+  <h2><i class="fa-solid fa-calendar-check"></i> Book Your Appointment</h2>
+  <p>Experience fast, smart, and secure scheduling with our expert medical team</p>
+</section>
+
+<section class="section">
+  <h2>Appointment Process</h2>
+  <div class="steps">
+    <div class="step"><i class="fa-solid fa-stethoscope"></i><h3>1. Choose Department</h3><p>Select your desired department or specialist doctor based on your medical requirement.</p></div>
+    <div class="step"><i class="fa-solid fa-clipboard-user"></i><h3>2. Fill in Details</h3><p>Provide your personal details, contact number, and short description of your symptoms.</p></div>
+    <div class="step"><i class="fa-solid fa-envelope-circle-check"></i><h3>3. Confirmation</h3><p>Receive an appointment confirmation message and a unique reference number.</p></div>
+    <div class="step"><i class="fa-solid fa-hospital-user"></i><h3>4. Visit Hospital</h3><p>Arrive on time, bring your reports and ID, and meet your doctor with ease.</p></div>
+  </div>
+</section>
+
+<section class="rules">
+  <h2><i class="fa-solid fa-book"></i> Rules & Regulations</h2>
+  <ul>
+    <li><i class="fa-solid fa-clock"></i> Appointments must be booked at least 24 hours prior. Urgent cases can be handled via emergency booking.</li>
+    <li><i class="fa-solid fa-id-card"></i> Patients must bring valid ID proof (Aadhar/Passport) and previous medical documents for reference.</li>
+    <li><i class="fa-solid fa-user-doctor"></i> Consultation duration per appointment is approximately 15–20 minutes. Please be punctual to avoid delays.</li>
+    <li><i class="fa-solid fa-phone"></i> Cancellation or rescheduling must be informed at least 4 hours before the scheduled time.</li>
+    <li><i class="fa-solid fa-file-shield"></i> All medical records and patient data are strictly confidential and maintained under hospital policy.</li>
+    <li><i class="fa-solid fa-hands-holding-circle"></i> Senior citizens, emergency, and critical patients are given first priority as per hospital protocol.</li>
+    <li><i class="fa-solid fa-money-bill-wave"></i> Consultation fees must be paid before the appointment. Refunds for cancellations follow hospital policy.</li>
+    <li><i class="fa-solid fa-users"></i> Only one companion is allowed with each patient inside consultation rooms to ensure hygiene and order.</li>
+    <li><i class="fa-solid fa-shield-heart"></i> Maintain hospital decorum, follow staff instructions, and wear a mask while inside the facility.</li>
+  </ul>
+</section>
+
+<section class="section timetable">
+  <h2><i class="fa-solid fa-table"></i> Appointment Timetable</h2>
+  <table>
+    <tr><th>Department</th><th>Doctor</th><th>Days</th><th>Time</th></tr>
+    <tr><td>Cardiology</td><td>Dr. Mehta</td><td>Mon, Wed, Fri</td><td>9:00 AM – 1:00 PM</td></tr>
+    <tr><td>Orthopedics</td><td>Dr. Sharma</td><td>Tue, Thu, Sat</td><td>10:00 AM – 2:00 PM</td></tr>
+    <tr><td>Pediatrics</td><td>Dr. Gupta</td><td>Mon – Sat</td><td>11:00 AM – 4:00 PM</td></tr>
+    <tr><td>Dermatology</td><td>Dr. Nair</td><td>Tue, Fri</td><td>12:00 PM – 3:00 PM</td></tr>
+    <tr><td>Neurology</td><td>Dr. Sinha</td><td>Mon, Thu</td><td>2:00 PM – 6:00 PM</td></tr>
+  </table>
+</section>
+
+<section class="appointment-form">
+  <h2><i class="fa-solid fa-pen-to-square"></i> Appointment Inquiry Form</h2>
+  <form id="appointmentForm">
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email Address" required>
+    <input type="tel" placeholder="Phone Number" required>
+    <select required>
+      <option value="">Select Department</option>
+      <option>Cardiology</option>
+      <option>Orthopedics</option>
+      <option>Pediatrics</option>
+      <option>Dermatology</option>
+      <option>Neurology</option>
+    </select>
+    <input type="date" required>
+    <textarea placeholder="Describe your concern or symptoms" rows="4"></textarea>
+    <button type="submit"><i class="fa-solid fa-paper-plane"></i> Submit Appointment</button>
+  </form>
+</section>
+
+<div class="modal" id="confirmationModal">
+  <div class="modal-content">
+    <h3><i class="fa-solid fa-check-circle"></i> Appointment Submitted!</h3>
+    <p>Our team will contact you shortly to confirm your appointment time and doctor.</p>
+    <button onclick="closeModal()">OK</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-social">
+    <a href="#" class="linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="#" class="instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="mailto:example@gmail.com" class="mail"><i class="fa-solid fa-envelope"></i></a>
+    <a href="https://wa.me/91XXXXXXXXXX" class="whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="#" class="facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" class="youtube"><i class="fa-brands fa-youtube"></i></a>
+  </div>
+
+  <p>© 2025 Alpha Hospital | All Rights Reserved</p>
+</footer>
+
+<script>
+// NAV drawer toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+    menuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+      menuToggle.textContent = navMenu.classList.contains("active") ? "✕" : "☰";
+    });
+
+const form = document.getElementById('appointmentForm');
+const modal = document.getElementById('confirmationModal');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  modal.style.display = 'flex';
+  form.reset();
+});
+function closeModal() {
+  modal.style.display = 'none';
+}
+
+// Interactive Step Cards
+const steps = document.querySelectorAll('.step');
+steps.forEach(step => {
+  step.addEventListener('click', () => {
+    steps.forEach(s => s.classList.remove('active'));
+    step.classList.add('active');
+  });
+});
+
+/* Profile Dropdown */
+const profileIcon = document.getElementById("profileIcon");
+const profileDropdown = document.getElementById("profileDropdown");
+
+profileIcon.addEventListener("click", () => {
+  profileDropdown.style.display =
+    profileDropdown.style.display === "flex" ? "none" : "flex";
+});
+
+/* Hide dropdown when clicking outside */
+document.addEventListener("click", (e) => {
+  if (!profileIcon.contains(e.target) && !profileDropdown.contains(e.target)) {
+    profileDropdown.style.display = "none";
+  }
+});
+
+</script>
+
+</body>
+</html>

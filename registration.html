@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register - Alpha Hospital</title>
+
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --primary: #00a368;
+  --secondary: #0c7738;
+  --gradient: linear-gradient(135deg, #00a368, #38ef7d);
+  --light-bg: rgba(255,255,255,0.7);
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #e9f9ef, #c1f0d6);
+  color: #084f2a;
+  overflow-x: hidden;
+}
+
+/* ============================
+        NAVIGATION BAR
+============================ */
+header {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+  z-index: 999;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 50px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo span {
+  font-size: 32px;
+  color: red;
+  font-weight: bold;
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--secondary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* Profile Icon */
+.profile-icon {
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--secondary);
+}
+
+/* Dropdown Menu */
+.profile-dropdown {
+  position: absolute;
+  top: 60px;
+  right: 50px;
+  background: white;
+  width: 160px;
+  border-radius: 12px;
+  box-shadow: 0px 5px 18px rgba(0,0,0,0.2);
+  display: none;
+  flex-direction: column;
+  padding: 10px 0;
+  z-index: 999;
+}
+
+.profile-dropdown a {
+  padding: 10px 18px;
+  color: var(--secondary);
+  font-size: 15px;
+  text-decoration: none;
+  display: block;
+}
+
+.profile-dropdown a:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* =========== LOGIN BOX ============ */
+.login-section {
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.login-box {
+  width: 380px;
+  background: var(--light-bg);
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  text-align: center;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* ============================
+      REGISTRATION FORM
+============================ */
+.register-container {
+  max-width: 500px;
+  margin: 50px auto;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.register-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--secondary);
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-top: 5px;
+  font-size: 15px;
+}
+
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 8px rgba(0,163,104,0.4);
+}
+
+/* Phone Layout */
+.phone-row {
+  display: flex;
+  gap: 10px;
+}
+
+.phone-row select {
+  width: 35%;
+}
+
+.phone-row input {
+  width: 65%;
+}
+
+/* Password Eye Button */
+.pass-wrapper {
+  position: relative;
+}
+
+.pass-wrapper i {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #555;
+}
+
+/* Error Text */
+.error {
+  font-size: 13px;
+  color: red;
+  margin-top: 3px;
+  display: none;
+}
+
+/* Buttons */
+.btn-register {
+  background: var(--gradient);
+  color: white;
+  font-weight: 600;
+  border: none;
+  padding: 12px;
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+.btn-google {
+  background: white;
+  border: 1px solid #ccc;
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+/* POPUP */
+.popup-container {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.popup-box {
+    background: linear-gradient(135deg, #00a368, #38ef7d);
+    width: 85%;
+    max-width: 350px;
+    text-align: center;
+    padding: 30px 25px;
+    border-radius: 18px;
+    color: white;
+    animation: popupScale 0.4s ease;
+}
+
+.popup-box button {
+    background: white;
+    color: #0c7738;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+@keyframes popupScale {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* ============================
+   LOGIN HERE LINK (Registration Page)
+============================ */
+.login-text {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #084f2a;
+}
+
+.login-text a {
+  font-size: 14px;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.login-text a:hover {
+  color: var(--secondary);
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media(max-width:900px){
+  nav { padding: 12px 20px; }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: white;
+    flex-direction: column;
+    justify-content: center;
+    transition: 0.4s;
+  }
+
+  .nav-links.active { right: 0; }
+
+  .menu-toggle {
+    display: block;
+    font-size: 32px;
+    cursor: pointer;
+  }
+
+  /* Adjust dropdown for mobile */
+  .profile-dropdown {
+    right: 20px;
+    top: 80px;
+  }
+}
+
+/* FIX: Show Cross (✕) Properly in Mobile Drawer */
+@media (max-width: 900px) {
+  .menu-toggle {
+    position: absolute;
+    right: 20px;
+    top: 18px;
+    z-index: 2000;
+    color: var(--secondary);
+  }
+
+  /* ensure toggle icon stays above sidebar */
+  .menu-toggle.active {
+    color: var(--secondary);
+  }
+
+  /* Fix icon color when showing cross */
+  .menu-toggle::before {
+    font-size: 32px;
+  }
+}
+
+/* ============================
+   FIX: Footer Styling
+============================ */
+footer {
+  background-color: #00a368;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+  margin-top: 70px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+.footer-social {
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.footer-social a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #00a368;
+  font-size: 20px;
+  text-decoration: none;
+  transition: 0.3s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.footer-social a:hover {
+  transform: translateY(-6px) scale(1.1);
+}
+
+/* Social Hover Colors */
+.footer-social .linkedin:hover { background: #0a66c2; color: white; }
+.footer-social .instagram:hover { background: #ff5f7e; color: white; }
+.footer-social .mail:hover { background: #ffcc00; color: #333; }
+.footer-social .whatsapp:hover { background: #25D366; color: white; }
+.footer-social .facebook:hover { background: #1877f2; color: white; }
+.footer-social .youtube:hover { background: #ff0000; color: white; }
+
+/* ============================
+   POPUP CENTER FIX FOR MOBILE
+============================ */
+@media (max-width: 600px) {
+  .popup-container {
+    margin-top: -500px;
+    margin-left: -350px;
+  }
+  .popup-box {
+    width: 270px !important;
+    
+  }
+}
+
+/* ================================
+   FIX HORIZONTAL SCROLL IN MOBILE
+================================ */
+@media (max-width: 900px) {
+
+  /* Prevent ANY horizontal overflow */
+  html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header>
+   <nav>
+    <div class="logo"><span>+</span><h1>Alpha Hospital</h1></div>
+
+    <div class="nav-links" id="navMenu">
+      <a href="index.html">Home</a>
+      <!-- <a href="doctor.html">Doctors</a>
+      <a href="appointment.html">Appointments</a>
+      <a href="department.html">Departments</a> -->
+      <!-- <a href="aboutUs.html">About Us</a> -->
+      <!-- <a href="bmi.html">BMI</a> -->
+
+      <!-- Profile Icon -->
+      <i class="fa-solid fa-user profile-icon" id="profileIcon"></i>
+    </div>
+
+    <div class="menu-toggle" id="menuToggle">☰</div>
+  </nav>
+</header>
+
+
+<!-- Profile Dropdown -->
+<div class="profile-dropdown" id="profileDropdown">
+  <a href="registration.html">Registration</a>
+  <a href="login.html">Login</a>
+</div>
+<!-- ============================
+       REGISTRATION FORM
+============================ -->
+<section class="register-container">
+
+  <h2><i class="fa-solid fa-user-plus"></i> Create Your Account</h2>
+
+  <form id="registerForm">
+
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" required>
+    </div>
+
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" required>
+    </div>
+
+    <!-- COUNTRY CODE + PHONE -->
+    <div class="form-group">
+      <label>Phone Number</label>
+      <div class="phone-row">
+        <select id="countryCode" required>
+          <option value="+91">🇮🇳 +91</option>
+          <option value="+1">🇺🇸 +1</option>
+          <option value="+44">🇬🇧 +44</option>
+          <option value="+61">🇦🇺 +61</option>
+          <option value="+971">🇦🇪 +971</option>
+        </select>
+        <input type="text" id="phoneNumber" maxlength="10" required>
+      </div>
+      <div id="phoneError" class="error">Phone number must be 10 digits.</div>
+    </div>
+
+    <!-- PASSWORD + RE-PASSWORD -->
+    <div class="form-group">
+      <label>Password</label>
+      <div class="pass-wrapper">
+        <input type="password" id="password" minlength="8" required>
+        <i class="fa-solid fa-eye" id="togglePass"></i>
+      </div>
+      <div id="passError" class="error">Password must be at least 8 characters.</div>
+    </div>
+
+    <div class="form-group">
+      <label>Re-enter Password</label>
+      <div class="pass-wrapper">
+        <input type="password" id="rePassword" required>
+        <i class="fa-solid fa-eye" id="toggleRePass"></i>
+      </div>
+      <div id="matchError" class="error">Passwords do not match.</div>
+    </div>
+
+    <button type="submit" class="btn-register">Register</button>
+
+    <button type="button" class="btn-google">
+      <i class="fa-brands fa-google"></i> Continue with Google
+    </button>
+
+    <p class="login-text">Already registered?  
+      <a href="login.html">Login here</a>
+    </p>
+
+  </form>
+
+</section>
+
+<!-- SUCCESS POPUP -->
+<div id="successPopup" class="popup-container">
+  <div class="popup-box">
+      <i class="fa-solid fa-circle-check"></i>
+      <h3>Registration Successful!</h3>
+      <p>Your account has been created successfully.</p>
+      <button id="goLoginBtn">Go to Login</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-social">
+    <a class="linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a class="instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a class="mail"><i class="fa-solid fa-envelope"></i></a>
+    <a class="whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a class="facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a class="youtube"><i class="fa-brands fa-youtube"></i></a>
+  </div>
+  <p>© 2025 Alpha Hospital | All Rights Reserved</p>
+</footer>
+<script>
+/* -------------------
+   MOBILE MENU
+------------------- */
+/* Mobile Menu */
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+
+menuToggle.addEventListener("click", () => {
+  navMenu.classList.toggle("active");
+  menuToggle.textContent = navMenu.classList.contains("active") ? "✕" : "☰";
+});
+
+
+
+/* -------------------
+   VALIDATION
+------------------- */
+
+const phoneInput = document.getElementById("phoneNumber");
+const phoneError = document.getElementById("phoneError");
+
+phoneInput.addEventListener("input", () => {
+  phoneInput.value = phoneInput.value.replace(/[^0-9]/g, ""); // NUMBERS ONLY
+
+  if (phoneInput.value.length !== 10) {
+    phoneError.style.display = "block";
+  } else {
+    phoneError.style.display = "none";
+  }
+});
+
+/* PASSWORD VALIDATION */
+const pass = document.getElementById("password");
+const repass = document.getElementById("rePassword");
+const passError = document.getElementById("passError");
+const matchError = document.getElementById("matchError");
+
+// Show/Hide Password
+document.getElementById("togglePass").onclick = () => {
+  pass.type = pass.type === "password" ? "text" : "password";
+};
+
+document.getElementById("toggleRePass").onclick = () => {
+  repass.type = repass.type === "password" ? "text" : "password";
+};
+
+/* -------------------
+     FORM SUBMIT
+------------------- */
+document.getElementById("registerForm").onsubmit = (e) => {
+  e.preventDefault();
+
+  let valid = true;
+
+  if (phoneInput.value.length !== 10) valid = false;
+  if (pass.value.length < 8) {
+    passError.style.display = "block";
+    valid = false;
+  } else {
+    passError.style.display = "none";
+  }
+
+  if (pass.value !== repass.value) {
+    matchError.style.display = "block";
+    valid = false;
+  } else {
+    matchError.style.display = "none";
+  }
+
+  if (!valid) return;
+
+  // Show popup
+  document.getElementById("successPopup").style.display = "flex";
+};
+
+// Go to login page
+document.getElementById("goLoginBtn").onclick = () => {
+  window.location.href = "login.html";
+};
+
+
+
+/* Profile Dropdown */
+const profileIcon = document.getElementById("profileIcon");
+const profileDropdown = document.getElementById("profileDropdown");
+
+profileIcon.addEventListener("click", () => {
+  profileDropdown.style.display =
+    profileDropdown.style.display === "flex" ? "none" : "flex";
+});
+
+/* Hide dropdown when clicking outside */
+document.addEventListener("click", (e) => {
+  if (!profileIcon.contains(e.target) && !profileDropdown.contains(e.target)) {
+    profileDropdown.style.display = "none";
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <title>Our Doctors | Alpha Hospital</title>
+  <style>
+    :root {
+      --primary: #0c7738;
+      --secondary: #084f2a;
+      --light: #f5f5f5;
+      --accent: #b3e5c3;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #e9f9ef, #c1f0d6);
+      color: #222;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+
+    /* ===== HEADER NAVIGATION (same as Appointment page) ===== */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 50px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      font-size: 32px;
+      color: red;
+      font-weight: bold;
+    }
+
+    .logo h1 {
+      margin: 0;
+      font-size: 22px;
+      color: var(--secondary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* ===== DOCTOR SECTION ===== */
+    .doctors-section {
+      text-align: center;
+      padding: 50px 20px;
+      background-color: linear-gradient(120deg, #e9f9ef, #c1f0d6);
+    }
+
+    .doctors-section h2 {
+      font-size: 36px;
+      color: var(--secondary);
+      margin-bottom: 8px;
+    }
+
+    .doctors-section p {
+      max-width: 850px;
+      margin: 0 auto 25px;
+      line-height: 1.7;
+      color: #444;
+    }
+
+    /* Search bar area */
+    .search-wrap {
+      max-width: 1100px;
+      margin: 10px auto 30px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+    }
+
+    .search-wrap input[type="search"],
+    .search-wrap select {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #e0e0e0;
+      outline: none;
+      font-size: 15px;
+      width: 320px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .search-wrap button {
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(12, 119, 56, 0.12);
+    }
+
+    .doctor-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      padding: 0 40px;
+    }
+
+    .doctor-card {
+      background: var(--accent);
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+      position: relative;
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .doctor-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--secondary);
+      transition: transform 0.3s;
+    }
+
+    .doctor-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .doctor-card h3 {
+      color: var(--secondary);
+      margin: 10px 0 5px;
+      font-size: 20px;
+    }
+
+    .doctor-card h4 {
+      color: var(--primary);
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+
+    .doctor-info {
+      background: #fff;
+      border-radius: 12px;
+      text-align: left;
+      padding: 10px 15px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #333;
+      box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .doctor-info strong {
+      color: var(--secondary);
+    }
+
+    /* action buttons in card */
+    .card-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .btn-appointment {
+      background: var(--secondary);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(8, 79, 42, 0.12);
+    }
+
+    .btn-view {
+      background: transparent;
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+    }
+
+    /* Modals (overlay + content) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 24px;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 720px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      transform: translateY(20px);
+      transition: transform 0.25s ease;
+    }
+
+    .modal.show {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      padding: 18px 20px;
+      background: linear-gradient(90deg, #f7fff8, #ecfff0);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      color: var(--secondary);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      border-top: 1px solid #f0f0f0;
+      background: #fbfbfb;
+    }
+
+    .close-modal {
+      background: transparent;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: #666;
+    }
+
+    /* form styles */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-row.single {
+      grid-template-columns: 1fr;
+    }
+
+    .form-row label {
+      font-size: 13px;
+      color: #444;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .form-row input[type="text"],
+    .form-row input[type="email"],
+    .form-row input[type="tel"],
+    .form-row input[type="date"],
+    .form-row input[type="time"],
+    .form-row textarea,
+    .form-row select {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #e6e6e6;
+      font-size: 14px;
+      width: 100%;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+
+    .form-row textarea {
+      min-height: 92px;
+    }
+
+    .submit-success {
+      display: none;
+      background: #e9f9ef;
+      color: var(--primary);
+      border: 1px solid #ccefd4;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    /* VIEW MORE content styles */
+    .view-more-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .view-more-grid img {
+      width: 140px;
+      height: 140px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 4px solid var(--secondary);
+    }
+
+    .meta-list p {
+      margin: 6px 0;
+      font-size: 14px;
+      color: #333;
+    }
+
+    footer {
+      background-color: #00a368;
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+      margin-top: 70px;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-social {
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .footer-social a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #00a368;
+      font-size: 20px;
+      text-decoration: none;
+      transition: 0.3s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Hover Effect */
+    .footer-social a:hover {
+      transform: translateY(-6px) scale(1.1);
+      background: var(--accent);
+      color: var(--secondary);
+      box-shadow: 0 8px 18px rgba(0, 128, 64, 0.35);
+    }
+
+    /* Color accents per platform */
+    .footer-social .instagram:hover {
+      background: #ff9a9e;
+    }
+
+    .footer-social .facebook:hover {
+      background: #1877f2;
+      color: white;
+    }
+
+    .footer-social .linkedin:hover {
+      background: #0a66c2;
+      color: white;
+    }
+
+    .footer-social .whatsapp:hover {
+      background: #25D366;
+      color: white;
+    }
+
+    .footer-social .mail:hover {
+      background: #ffcc00;
+    }
+
+    .footer-social .youtube:hover {
+      background: #ff0000;
+      color: white;
+    }
+
+    /* ====== 📱 RESPONSIVE DESIGN FOR DOCTORS PAGE ====== */
+    /* Tablets and below */
+    @media (max-width: 1024px) {
+      .doctor-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        padding: 0 25px;
+      }
+
+      .doctor-card img {
+        width: 110px;
+        height: 110px;
+      }
+
+      .doctor-card h3 {
+        font-size: 18px;
+      }
+
+      .doctor-card h4 {
+        font-size: 15px;
+      }
+
+      .search-wrap input[type="search"],
+      .search-wrap select {
+        width: 260px;
+      }
+
+      .view-more-grid {
+        grid-template-columns: 120px 1fr;
+      }
+
+      .view-more-grid img {
+        width: 120px;
+        height: 120px;
+      }
+    }
+
+    /* Mobile Landscape */
+    @media (max-width: 768px) {
+      nav {
+        padding: 10px 20px;
+      }
+
+      /* Drawer Menu */
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        transition: right 0.4s ease;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .menu-toggle {
+        display: block;
+        font-size: 28px;
+        color: var(--secondary);
+        cursor: pointer;
+        z-index: 1000;
+      }
+
+      .nav-links a {
+        font-size: 18px;
+        color: var(--secondary);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary);
+      }
+
+      .doctor-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding: 0 20px;
+      }
+
+      .doctor-card {
+        padding: 15px;
+      }
+
+      .doctor-card img {
+        width: 100px;
+        height: 100px;
+      }
+
+      .doctor-info {
+        font-size: 13px;
+      }
+    }
+
+    /* Mobile Portrait */
+    @media (max-width: 480px) {
+      nav {
+        padding: 10px 15px;
+      }
+
+      .logo span {
+        font-size: 26px;
+      }
+
+      .logo h1 {
+        font-size: 18px;
+      }
+
+      .doctor-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 0 15px;
+      }
+
+      .doctor-card {
+        padding: 18px;
+      }
+
+      .doctor-card img {
+        width: 90px;
+        height: 90px;
+      }
+
+      .doctor-card h3 {
+        font-size: 17px;
+      }
+
+      .doctor-card h4 {
+        font-size: 14px;
+      }
+
+      .doctor-info {
+        font-size: 13px;
+        padding: 10px;
+      }
+
+      .search-wrap {
+        flex-direction: column;
+        gap: 10px;
+        padding: 0 15px;
+      }
+
+      .search-wrap input[type="search"],
+      .search-wrap select {
+        width: 100%;
+      }
+
+      .view-more-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      footer {
+        font-size: 13px;
+        padding: 20px;
+      }
+    }
+
+    /* ================================
+   MEDIA QUERY FOR POPUP CARDS
+   Appointment Form + View More
+   ================================ */
+
+    /* For tablets and small laptops
+@media (max-width: 1024px) {
+  .popup-box {
+    width: 70%;
+    padding: 25px;
+  }
+
+  .popup-content h2 {
+    font-size: 22px;
+  }
+} */
+
+    /* For mobile screens
+@media (max-width: 768px) {
+  .popup-box {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .popup-content h2 {
+    font-size: 20px;
+  }
+
+  .popup-content input,
+  .popup-content textarea,
+  .popup-content select {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .popup-btn {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+} */
+
+    /* Mobile: Make popup half width & centered */
+    @media (max-width: 768px) {
+      .modal {
+        width: 300px !important;
+        max-width: 400px !important;
+
+        /* Centering the popup */
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+
+         height: 600px !important;
+        max-height: 700px !important;
+        margin-left: -0px;
+      }
+    }
+
+    /* Extra small phones */
+    @media (max-width: 480px) {
+      .modal {
+         width: 300px !important;
+        max-width: 400px !important;
+
+        /* Center again for small screens */
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+
+        height: 600px !important;
+        max-height: 700px !important;
+      }
+    }
+
+
+    /* Ambulance container */
+    .running-ambulance {
+      position: fixed;
+      bottom: -40px;
+      /* Adjust position */
+      left: -150px;
+      /* Start from outside screen */
+      font-size: 40px;
+      color: #e63946;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: drive 12s linear infinite;
+      z-index: 9999;
+
+    }
+
+    /* Ambulance number text */
+    .running-ambulance .ambu-number {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      animation: blink 1s infinite;
+    }
+
+    /* Driving animation */
+    @keyframes drive {
+      0% {
+        left: -150px;
+      }
+
+      100% {
+        left: 110%;
+      }
+    }
+
+    /* Siren blinking */
+    .running-ambulance i {
+      animation: sirenBlink 0.5s infinite alternate;
+    }
+
+    @keyframes sirenBlink {
+      0% {
+        color: #e63946;
+      }
+
+      /* Red */
+      100% {
+        color: #1e90ff;
+      }
+
+      /* Blue */
+    }
+
+    /* Ambulance number blinking */
+    @keyframes blink {
+      0% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.4;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+/* ================================
+   FIX HORIZONTAL SCROLL IN MOBILE
+================================ */
+@media (max-width: 900px) {
+
+  /* Prevent ANY horizontal overflow */
+  html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+  }
+}
+
+/* Profile Icon */
+.profile-icon {
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--secondary);
+}
+
+/* Dropdown Menu */
+.profile-dropdown {
+  position: absolute;
+  top: 60px;
+  right: 50px;
+  background: white;
+  width: 160px;
+  border-radius: 12px;
+  box-shadow: 0px 5px 18px rgba(0,0,0,0.2);
+  display: none;
+  flex-direction: column;
+  padding: 10px 0;
+  z-index: 999;
+}
+
+.profile-dropdown a {
+  padding: 10px 18px;
+  color: var(--secondary);
+  font-size: 15px;
+  text-decoration: none;
+  display: block;
+}
+
+.profile-dropdown a:hover {
+  background: var(--primary);
+  color: white;
+}
+
+  </style>
+</head>
+
+<body>
+  <!-- HEADER (Same as Appointment Page) -->
+  <header>
+    <nav>
+    <div class="logo"><span>+</span><h1>Alpha Hospital</h1></div>
+
+    <div class="nav-links" id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="doctor.html">Doctors</a>
+      <a href="appointment.html">Appointments</a>
+      <a href="department.html">Departments</a>
+      <a href="aboutUs.html">About Us</a>
+      <a href="bmi.html">BMI</a>
+<a href="service.html">Service</a>
+ <a href="admin.html"><i class="fa-solid fa-screwdriver-wrench profile-icon" ></i>
+</a>
+
+      <!-- Profile Icon -->
+      <i class="fa-solid fa-user profile-icon" id="profileIcon"></i>
+    </div>
+
+    <div class="menu-toggle" id="menuToggle">☰</div>
+  </nav>
+    <div class="running-ambulance">
+      <i class="fa-solid fa-ambulance"></i>
+      <span class="ambu-number">775522</span>
+    </div>
+  </header>
+
+<!-- Profile Dropdown -->
+<div class="profile-dropdown" id="profileDropdown">
+  <a href="registration.html">Registration</a>
+  <a href="login.html">Login</a>
+</div>
+  <!-- DOCTORS SECTION -->
+  <section class="doctors-section">
+    <h2>Meet Our Expert Doctors & Specialists</h2>
+    <p>At Alpha Hospital, we take pride in our experienced medical team that blends compassion, innovation, and years of
+      clinical expertise. Our doctors are trained at top institutions and continuously update their knowledge to bring
+      you the best care possible.</p>
+
+    <!-- SEARCH / FILTER -->
+    <div class="search-wrap" aria-hidden="false">
+      <input id="searchInput" type="search" placeholder="Search by doctor name or department..."
+        aria-label="Search doctors">
+      <select id="deptFilter" aria-label="Filter by department">
+        <option value="">All Departments</option>
+        <option value="Cardiology">Cardiology</option>
+        <option value="Neurology">Neurology</option>
+        <option value="Orthopedics">Orthopedics</option>
+        <option value="Pediatrics">Pediatrics</option>
+        <option value="Oncology">Oncology</option>
+        <option value="Gynecology">Gynecology</option>
+        <option value="General Surgery">General Surgery</option>
+        <option value="Dermatology">Dermatology</option>
+      </select>
+      <button id="clearFilters" title="Clear filters">Clear</button>
+    </div>
+
+    <div class="doctor-grid" id="doctorGrid">
+      <!-- 1 -->
+      <div class="doctor-card" data-dept="Cardiology" data-name="Dr. Ramesh Kumar">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Dr. Ramesh Kumar">
+        <h3>Dr. Ramesh Kumar</h3>
+        <h4>Chief Cardiologist</h4>
+        <div class="doctor-info">
+          <p><strong>Experience:</strong> 18+ years in cardiac surgery</p>
+          <p><strong>Expertise:</strong> Minimally invasive procedures</p>
+          <p><strong>Education:</strong> MD, AIIMS Delhi</p>
+          <p><strong>Success Rate:</strong> 97%</p>
+          <p><strong>Certifications:</strong> American Board of Cardiology</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-appointment" data-doctor="Dr. Ramesh Kumar">Appointment</button>
+          <button class="btn btn-view" data-doctor="Dr. Ramesh Kumar">View More</button>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="doctor-card" data-dept="Neurology" data-name="Dr. Priya Mehta">
+        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Dr. Priya Mehta">
+        <h3>Dr. Priya Mehta</h3>
+        <h4>Senior Neurologist</h4>
+        <div class="doctor-info">
+          <p><strong>Experience:</strong> 15 years in neurology</p>
+          <p><strong>Expertise:</strong> Brain imaging & neuro disorders</p>
+          <p><strong>Education:</strong> DM Neurology, JIPMER</p>
+          <p><strong>Success Rate:</strong> 95%</p>
+          <p><strong>Certifications:</strong> National Neuroscience Council</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-appointment" data-doctor="Dr. Priya Mehta">Appointment</button>
+          <button class="btn btn-view" data-doctor="Dr. Priya Mehta">View More</button>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="doctor-card" data-dept="Orthopedics" data-name="Dr. Amit Verma">
+        <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="Dr. Amit Verma">
+        <h3>Dr. Amit Verma</h3>
+        <h4>Orthopedic Surgeon</h4>
+        <div class="doctor-info">
+          <p><strong>Experience:</strong> 12 years in orthopedic surgery</p>
+          <p><strong>Expertise:</strong> Joint replacements, sports injuries</p>
+          <p><strong>Education:</strong> MS Ortho, PGI Chandigarh</p>
+          <p><strong>Success Rate:</strong> 96%</p>
+          <p><strong>Certifications:</strong> AO Trauma International</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-appointment" data-doctor="Dr. Amit Verma">Appointment</button>
+          <button class="btn btn-view" data-doctor="Dr. Amit Verma">View More</button>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="doctor-card" data-dept="Pediatrics" data-name="Dr. Nisha Sharma">
+        <img src="https://randomuser.me/api/portraits/women/50.jpg" alt="Dr. Nisha Sharma">
+        <h3>Dr. Nisha Sharma</h3>
+        <h4>Pediatrician</h4>
+        <div class="doctor-info">
+          <p><strong>Experience:</strong> 10+ years in pediatrics</p>
+          <p><strong>Expertise:</strong> Child development & neonatal care</p>
+          <p><strong>Education:</strong> DCH, AIIMS Delhi</p>
+          <p><strong>Success Rate:</strong> 98%</p>
+          <p><strong>Certifications:</strong> Indian Academy of Pediatrics</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-appointment" data-doctor="Dr. Nisha Sharma">Appointment</button>
+          <button class="btn btn-view" data-doctor="Dr. Nisha Sharma">View More</button>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="doctor-card" data-dept="Oncology" data-name="Dr. Arvind Patel">
+        <img src="https://randomuser.me/api/portraits/men/60.jpg" alt="Dr. Arvind Patel">
+        <h3>Dr. Arvind Patel</h3>
+        <h4>Oncology Specialist</h4>
+        <div class="doctor-info">
+          <p><strong>Experience:</strong> 20 years in oncology</p>
+          <p><strong>Expertise:</strong> Chemotherapy, radiation therapy</p>
+          <p><strong>Education:</strong> MD Oncology, Tata Memorial</p>
+          <p><strong>Success Rate:</strong> 93%</p>
+          <p><strong>Certifications:</strong> ESMO Certified Oncologist</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-appointment" data-doctor="Dr. Arvind Patel">Appointment</button>
+          <button class="btn btn-view" data-doctor="Dr. Arvind Patel">View More</button>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="doctor-card" data-dept="Gynecology" data-name="Dr. Sneha Kapoor">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Dr. Sneha Kapoor">
+        <h3>Dr. Sneha Kapoor</h3>
+        <h4>Gynecologist</h4>
+        <div class="doctor-info">
+          <p><strong>Experience:</strong> 14 years in gynecology</p>
+          <p><strong>Expertise:</strong> High-risk pregnancies, fertility care</p>
+          <p><strong>Education:</strong> MD OBG, KEM Hospital</p>
+          <p><strong>Success Rate:</strong> 97%</p>
+          <p><strong>Certifications:</strong> FOGSI Gold Medalist</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-appointment" data-doctor="Dr. Sneha Kapoor">Appointment</button>
+          <button class="btn btn-view" data-doctor="Dr. Sneha Kapoor">View More</button>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="doctor-card" data-dept="General Surgery" data-name="Dr. Vivek Sinha">
+        <img src="https://randomuser.me/api/portraits/men/28.jpg" alt="Dr. Vivek Sinha">
+        <h3>Dr. Vivek Sinha</h3>
+        <h4>General Surgeon</h4>
+        <div class="doctor-info">
+          <p><strong>Experience:</strong> 11 years in general surgery</p>
+          <p><strong>Expertise:</strong> Laparoscopic and robotic surgery</p>
+          <p><strong>Education:</strong> MS Surgery, AFMC Pune</p>
+          <p><strong>Success Rate:</strong> 95%</p>
+          <p><strong>Certifications:</strong> Indian Surgical Society</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-appointment" data-doctor="Dr. Vivek Sinha">Appointment</button>
+          <button class="btn btn-view" data-doctor="Dr. Vivek Sinha">View More</button>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="doctor-card" data-dept="Dermatology" data-name="Dr. Kavita Rao">
+        <img src="https://randomuser.me/api/portraits/women/72.jpg" alt="Dr. Kavita Rao">
+        <h3>Dr. Kavita Rao</h3>
+        <h4>Dermatologist</h4>
+        <div class="doctor-info">
+          <p><strong>Experience:</strong> 9 years in dermatology</p>
+          <p><strong>Expertise:</strong> Cosmetic & laser treatments</p>
+          <p><strong>Education:</strong> MD Dermatology, Manipal Univ.</p>
+          <p><strong>Success Rate:</strong> 98%</p>
+          <p><strong>Certifications:</strong> International Skin Institute</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-appointment" data-doctor="Dr. Kavita Rao">Appointment</button>
+          <button class="btn btn-view" data-doctor="Dr. Kavita Rao">View More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-social">
+      <a href="#" class="linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#" class="instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="mailto:example@gmail.com" class="mail"><i class="fa-solid fa-envelope"></i></a>
+      <a href="https://wa.me/91XXXXXXXXXX" class="whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="#" class="facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" class="youtube"><i class="fa-brands fa-youtube"></i></a>
+    </div>
+
+    <p>© 2025 Alpha Hospital | All Rights Reserved</p>
+  </footer>
+
+  <!-- APPOINTMENT MODAL -->
+  <div class="modal-overlay" id="appointmentOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="appointmentTitle">
+      <div class="modal-header">
+        <h3 id="appointmentTitle">Book Appointment</h3>
+        <button class="close-modal" id="closeAppointment" aria-label="Close appointment modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="submit-success" id="appointmentSuccess">Appointment requested successfully. Our team will contact
+          you soon.</div>
+
+        <form id="appointmentForm">
+          <div class="form-row single">
+            <label for="doctorName">Doctor</label>
+            <input type="text" id="doctorName" name="doctorName" readonly>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="fullName" required placeholder="Your full name">
+            </div>
+            <div>
+              <label for="age">Age</label>
+              <input type="text" id="age" name="age" required placeholder="Age">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="mobile">Mobile Number</label>
+              <input type="tel" id="mobile" name="mobile" required placeholder="Mobile no.">
+            </div>
+            <div>
+              <label for="email">Email (optional)</label>
+              <input type="email" id="email" name="email" placeholder="Email address">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="aptDate">Appointment Date</label>
+              <input type="date" id="aptDate" name="aptDate" required>
+            </div>
+            <div>
+              <label for="aptTime">Preferred Time</label>
+              <input type="time" id="aptTime" name="aptTime" required>
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <label for="problem">Problem / Description</label>
+            <textarea id="problem" name="problem" placeholder="Describe symptoms or reason for visit"></textarea>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn" id="cancelAppointment">Cancel</button>
+            <button type="submit" class="btn btn-appointment">Request Appointment</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW MORE MODAL -->
+  <div class="modal-overlay" id="viewOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
+      <div class="modal-header">
+        <h3 id="viewTitle">Doctor Details</h3>
+        <button class="close-modal" id="closeView" aria-label="Close view modal">✕</button>
+      </div>
+      <div class="modal-body" id="viewBody">
+        <!-- filled dynamically -->
+        <div class="view-more-grid">
+          <img src="" alt="" id="viewImg">
+          <div>
+            <h3 id="viewName" style="margin-top:0;color:var(--secondary)"></h3>
+            <h4 id="viewRole" style="margin-top:6px;color:var(--primary)"></h4>
+            <div class="meta-list" id="viewMeta"></div>
+            <div style="margin-top:8px;">
+              <strong>Biography / More Info</strong>
+              <p id="viewBio" style="margin-top:6px;font-size:14px;color:#333;"></p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <strong>Contact / Clinic</strong>
+          <p style="margin:6px 0;font-size:14px;color:#333;">Alpha Hospital — OPD Block, 2nd Floor. <br>Timings: Mon–Sat
+            • 9:00 AM – 5:00 PM</p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn" id="closeViewFooter">Close</button>
+        <button type="button" class="btn btn-appointment" id="viewBookNow">Book Appointment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT for Drawer Toggle, Search, Modals -->
+  <script>
+    // NAV drawer toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+    menuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+      menuToggle.textContent = navMenu.classList.contains("active") ? "✕" : "☰";
+    });
+
+    // SEARCH / FILTER logic
+    const searchInput = document.getElementById('searchInput');
+    const deptFilter = document.getElementById('deptFilter');
+    const clearFilters = document.getElementById('clearFilters');
+    const doctorGrid = document.getElementById('doctorGrid');
+    const doctorCards = Array.from(doctorGrid.querySelectorAll('.doctor-card'));
+
+    function filterDoctors() {
+      const q = searchInput.value.trim().toLowerCase();
+      const dept = deptFilter.value;
+
+      doctorCards.forEach(card => {
+        const name = (card.dataset.name || '').toLowerCase();
+        const department = (card.dataset.dept || '').toLowerCase();
+        const matchesName = !q || name.includes(q) || department.includes(q);
+        const matchesDept = !dept || department === dept.toLowerCase();
+        if (matchesName && matchesDept) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // live search (debounced small)
+    let searchTimer;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(filterDoctors, 140);
+    });
+    deptFilter.addEventListener('change', filterDoctors);
+    clearFilters.addEventListener('click', () => {
+      searchInput.value = '';
+      deptFilter.value = '';
+      filterDoctors();
+    });
+
+    // MODALS
+    const appointmentOverlay = document.getElementById('appointmentOverlay');
+    const viewOverlay = document.getElementById('viewOverlay');
+
+    const appointmentForm = document.getElementById('appointmentForm');
+    const appointmentSuccess = document.getElementById('appointmentSuccess');
+
+    // Buttons in cards
+    document.querySelectorAll('.btn-appointment').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const docName = btn.dataset.doctor || '';
+        openAppointmentModal(docName);
+      });
+    });
+
+    document.querySelectorAll('.btn-view').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const docName = btn.dataset.doctor || '';
+        openViewModal(docName);
+      });
+    });
+
+    // open appointment modal and populate
+    function openAppointmentModal(doctorName) {
+      document.getElementById('doctorName').value = doctorName;
+      appointmentSuccess.style.display = 'none';
+      appointmentOverlay.style.display = 'flex';
+      appointmentOverlay.querySelector('.modal').classList.add('show');
+      appointmentOverlay.setAttribute('aria-hidden', 'false');
+      // autofocus first input
+      setTimeout(() => document.getElementById('fullName').focus(), 120);
+    }
+
+    function closeAppointmentModal() {
+      appointmentOverlay.style.display = 'none';
+      appointmentOverlay.querySelector('.modal').classList.remove('show');
+      appointmentOverlay.setAttribute('aria-hidden', 'true');
+      appointmentForm.reset();
+    }
+
+    // open view more modal and populate with card data
+    function openViewModal(doctorName) {
+      // find the corresponding card
+      const card = doctorCards.find(c => (c.dataset.name || '') === doctorName);
+      if (!card) return;
+      const img = card.querySelector('img') ? card.querySelector('img').src : '';
+      const role = card.querySelector('h4') ? card.querySelector('h4').textContent : '';
+      // meta info (clone or read)
+      const metaHtml = card.querySelector('.doctor-info') ? card.querySelector('.doctor-info').innerHTML : '';
+      // fill view modal
+      document.getElementById('viewImg').src = img;
+      document.getElementById('viewImg').alt = doctorName;
+      document.getElementById('viewName').textContent = doctorName;
+      document.getElementById('viewRole').textContent = role;
+      // build meta in a nicer format
+      const metaList = [];
+      // parse p elements inside .doctor-info
+      card.querySelectorAll('.doctor-info p').forEach(p => {
+        metaList.push(`<p>${p.innerHTML}</p>`);
+      });
+      document.getElementById('viewMeta').innerHTML = metaList.join('');
+      // set a short bio (if you want to customize it, you can edit this mapping or expand)
+      const bioMap = {
+        "Dr. Ramesh Kumar": "Dr. Ramesh Kumar leads our Cardiology team with a focus on minimally invasive cardiac procedures and patient-centered care. He has mentored many surgeons and regularly trains at national workshops.",
+        "Dr. Priya Mehta": "Dr. Priya Mehta is a specialist in advanced neuroimaging and complex neurological disorders. She is known for her careful diagnostics and multi-disciplinary approach.",
+        "Dr. Amit Verma": "Dr. Amit Verma specializes in joint reconstructive surgery and sports injuries, using the latest prosthetic and arthroscopic techniques.",
+        "Dr. Nisha Sharma": "Dr. Nisha Sharma has deep experience in neonatal care and child development, supporting families from birth through adolescence.",
+        "Dr. Arvind Patel": "Dr. Arvind Patel practices comprehensive oncology — combining chemotherapy, radiation strategies and personalized patient plans.",
+        "Dr. Sneha Kapoor": "Dr. Sneha Kapoor focuses on high-risk pregnancies and fertility solutions with compassionate, evidence-based care.",
+        "Dr. Vivek Sinha": "Dr. Vivek Sinha is an accomplished laparoscopic and robotic surgeon with expertise in complex abdominal procedures.",
+        "Dr. Kavita Rao": "Dr. Kavita Rao offers cosmetic dermatology and laser treatments with a focus on safety and natural-looking outcomes."
+      };
+      document.getElementById('viewBio').textContent = bioMap[doctorName] || 'Experienced physician at Alpha Hospital.';
+      viewOverlay.style.display = 'flex';
+      viewOverlay.querySelector('.modal').classList.add('show');
+      viewOverlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeViewModal() {
+      viewOverlay.style.display = 'none';
+      viewOverlay.querySelector('.modal').classList.remove('show');
+      viewOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    // close handlers
+    document.getElementById('closeAppointment').addEventListener('click', closeAppointmentModal);
+    document.getElementById('cancelAppointment').addEventListener('click', closeAppointmentModal);
+    appointmentOverlay.addEventListener('click', (e) => {
+      if (e.target === appointmentOverlay) closeAppointmentModal();
+    });
+
+    document.getElementById('closeView').addEventListener('click', closeViewModal);
+    document.getElementById('closeViewFooter').addEventListener('click', closeViewModal);
+    viewOverlay.addEventListener('click', (e) => {
+      if (e.target === viewOverlay) closeViewModal();
+    });
+
+    // "Book Now" in view modal opens appointment modal for that doctor
+    document.getElementById('viewBookNow').addEventListener('click', () => {
+      const docName = document.getElementById('viewName').textContent || '';
+      closeViewModal();
+      openAppointmentModal(docName);
+    });
+
+    // appointment form submit (mock)
+    appointmentForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      // basic validation (already have required attributes)
+      const data = new FormData(appointmentForm);
+      // you can use this object to send to your backend via fetch() if desired
+      // For now, show success message
+      appointmentSuccess.style.display = 'block';
+      setTimeout(() => {
+        // leave modal open for user to read success note; then optionally close
+        closeAppointmentModal();
+        // alternatively keep it open and reset after a few seconds:
+        // appointmentForm.reset();
+      }, 1400);
+    });
+
+    // quick keyboard accessibility: Esc to close any modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (appointmentOverlay.style.display === 'flex') closeAppointmentModal();
+        if (viewOverlay.style.display === 'flex') closeViewModal();
+      }
+    });
+
+    // initialize filter on load (ensures correct state)
+    filterDoctors();
+
+/* Profile Dropdown */
+const profileIcon = document.getElementById("profileIcon");
+const profileDropdown = document.getElementById("profileDropdown");
+
+profileIcon.addEventListener("click", () => {
+  profileDropdown.style.display =
+    profileDropdown.style.display === "flex" ? "none" : "flex";
+});
+
+/* Hide dropdown when clicking outside */
+document.addEventListener("click", (e) => {
+  if (!profileIcon.contains(e.target) && !profileDropdown.contains(e.target)) {
+    profileDropdown.style.display = "none";
+  }
+});
+
+  </script>
+</body>
+
+</html>

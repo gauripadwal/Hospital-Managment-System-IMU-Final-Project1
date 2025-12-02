@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Departments | Alpha Hospital</title>
+
+  <style>
+   :root {
+  --primary: #00a368;
+  --secondary: #0c7738;
+  --gradient: linear-gradient(135deg, #00a368, #38ef7d);
+  --light-bg: rgba(255,255,255,0.7);
+}
+
+    body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #e9f9ef, #c1f0d6);
+  color: #222;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+      z-index: 999;
+      transition: 0.4s ease;
+    }
+
+    header.scrolled {
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ===== HEADER NAVIGATION (same as Appointment page) ===== */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+      z-index: 999;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 50px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      font-size: 32px;
+      color: red;
+      font-weight: bold;
+    }
+
+    .logo h1 {
+      margin: 0;
+      font-size: 22px;
+      color: var(--secondary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+  /* Hero Section with Blur Background Image */
+.hero {
+  position: relative;
+  color: white;
+  text-align: center;
+  padding: 120px 20px;
+  background: url('Emergency.jpg') center/cover no-repeat;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(0,163,104,0.7), rgba(8,79,42,0.6));
+  /* backdrop-filter: blur(0.5px); */
+  z-index: 0;
+}
+.hero h2, .hero p {
+  position: relative;
+  z-index: 1;
+}
+.hero h2 {
+  font-size: 40px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+.hero p {
+  font-size: 18px;
+  font-weight: 400;
+  color: #e8fdf1;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== DEPARTMENTS ===== */
+    .departments {
+      padding: 80px 60px;
+      background-color: linear-gradient(120deg, #e9f9ef, #c1f0d6);
+      /* background-image: radial-gradient(circle at top right, #e8fff0, #fff 70%); */
+    }
+
+    .departments h2 {
+      text-align: center;
+      font-size: 38px;
+      color: var(--secondary);
+      margin-bottom: 15px;
+      animation: fadeIn 1s ease;
+    }
+
+    .departments p {
+      text-align: center;
+      color: #555;
+      max-width: 900px;
+      margin: 0 auto 60px;
+      line-height: 1.8;
+      animation: fadeIn 1.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 40px;
+    }
+
+    .dept-card {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(6px);
+      transition: all 0.5s ease;
+      position: relative;
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    .dept-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dept-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 15px 40px rgba(0, 128, 64, 0.25);
+    }
+
+    .dept-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .dept-card:hover img {
+      transform: scale(1.07);
+    }
+
+    .dept-info {
+      padding: 20px;
+      position: relative;
+    }
+
+    .dept-info h3 {
+      color: var(--secondary);
+      margin-bottom: 12px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .dept-info p {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 5px;
+    }
+
+    .dept-info strong {
+      color: var(--primary);
+    }
+
+    /* glowing border animation */
+    .dept-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      border: 2px solid transparent;
+      background:  #b9f6ca; 
+      background-size: 400%;
+       opacity: 0; 
+      transition: opacity 0.4s ease, background-position 1s ease;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .dept-card:hover::before {
+      opacity: 0;
+      background-position: right;
+      animation: borderFlow 3s linear infinite;
+      background-color:#b9f6ca; 
+      
+    }
+
+    @keyframes borderFlow {
+      0% { background-position: 0%; }
+      100% { background-position: 400%; }
+    }
+ footer {
+  background-color: #00a368;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+  margin-top: 70px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+.footer-social {
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.footer-social a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #00a368;
+  font-size: 20px;
+  text-decoration: none;
+  transition: 0.3s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Hover Effect */
+.footer-social a:hover {
+  transform: translateY(-6px) scale(1.1);
+  background: var(--accent);
+  color: var(--secondary);
+  box-shadow: 0 8px 18px rgba(0, 128, 64, 0.35);
+}
+
+/* Color accents per platform */
+.footer-social .instagram:hover { background: #ff9a9e; }
+.footer-social .facebook:hover { background: #1877f2; color: white; }
+.footer-social .linkedin:hover { background: #0a66c2; color: white; }
+.footer-social .whatsapp:hover { background: #25D366; color: white; }
+.footer-social .mail:hover { background: #ffcc00; }
+.footer-social .youtube:hover { background: #ff0000; color: white; }
+
+
+    /* ===== Responsive Navigation Fix ===== */
+
+@media (max-width: 900px) {
+  nav {
+    padding: 12px 20px;
+  }
+
+  /* Hide nav links by default */
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.97);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    transition: all 0.4s ease;
+    z-index: 999;
+    box-shadow: -4px 0 10px rgba(0,0,0,0.1);
+  }
+
+  /* When active (menu open) */
+  .nav-links.active {
+    right: 0;
+  }
+
+  /* Menu toggle visible */
+  .menu-toggle {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1001;
+  }
+
+  /* Hide desktop nav */
+  .nav-links a {
+    font-size: 20px;
+    color: var(--secondary);
+  }
+
+  /* Logo resize */
+  .logo h1 {
+    font-size: 18px;
+  }
+  .logo span {
+    font-size: 28px;
+  }
+}
+
+/* Extra Small Devices (under 480px) */
+@media (max-width: 480px) {
+  nav {
+    padding: 10px 15px;
+  }
+  .nav-links {
+    width: 80%;
+  }
+  .nav-links a {
+    font-size: 18px;
+  }
+
+  .menu-toggle {
+    font-size: 30px;
+  }
+
+  .logo h1 {
+    font-size: 16px;
+  }
+}
+
+/* ================================
+   FIX HORIZONTAL SCROLL IN MOBILE
+================================ */
+@media (max-width: 900px) {
+
+  /* Prevent ANY horizontal overflow */
+  html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+  }
+}
+
+
+/* Profile Icon */
+.profile-icon {
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--secondary);
+}
+
+/* Dropdown Menu */
+.profile-dropdown {
+  position: absolute;
+  top: 60px;
+  right: 50px;
+  background: white;
+  width: 160px;
+  border-radius: 12px;
+  box-shadow: 0px 5px 18px rgba(0,0,0,0.2);
+  display: none;
+  flex-direction: column;
+  padding: 10px 0;
+  z-index: 999;
+}
+
+.profile-dropdown a {
+  padding: 10px 18px;
+  color: var(--secondary);
+  font-size: 15px;
+  text-decoration: none;
+  display: block;
+}
+
+.profile-dropdown a:hover {
+  background: var(--primary);
+  color: white;
+}
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header id="header">
+    <nav>
+    <div class="logo"><span>+</span><h1>Alpha Hospital</h1></div>
+
+    <div class="nav-links" id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="doctor.html">Doctors</a>
+      <a href="appointment.html">Appointments</a>
+      <a href="department.html">Departments</a>
+      <a href="aboutUs.html">About Us</a>
+      <a href="bmi.html">BMI</a>
+<a href="service.html">Service</a>
+ <a href="admin.html"><i class="fa-solid fa-screwdriver-wrench profile-icon" ></i>
+</a>
+
+      <!-- Profile Icon -->
+      <i class="fa-solid fa-user profile-icon" id="profileIcon"></i>
+    </div>
+
+    <div class="menu-toggle" id="menuToggle">☰</div>
+  </nav>
+  </header>
+
+<!-- Profile Dropdown -->
+<div class="profile-dropdown" id="profileDropdown">
+  <a href="registration.html">Registration</a>
+  <a href="login.html">Login</a>
+</div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2>Our Hospital Departments</h2>
+    <p>Providing world-class medical care across multiple specialties with technology and compassion.</p>
+  </section>
+
+  <!-- DEPARTMENTS -->
+  <section class="departments">
+    <h2>Explore Our Major Departments</h2>
+    <p>Alpha Hospital unites expert professionals and advanced facilities across every department to ensure top-tier care and comfort for every patient.</p>
+
+    <div class="dept-grid">
+
+      <div class="dept-card">
+        <img src="CARDIO.jpg" alt="">
+        <div class="dept-info">
+          <h3>Cardiology</h3>
+          <p><strong>Doctors:</strong> 12 Heart Specialists</p>
+          <p><strong>Facilities:</strong> ECG, Angioplasty, Cath Lab</p>
+          <p><strong>Availability:</strong> Mon–Sat, 9 AM–8 PM</p>
+        </div>
+      </div>
+
+      <div class="dept-card">
+        <img src="neurology.jpg" alt="">
+        <div class="dept-info">
+          <h3>Neurology</h3>
+          <p><strong>Doctors:</strong> 10 Neurologists</p>
+          <p><strong>Facilities:</strong> MRI, EEG, Stroke Unit</p>
+          <p><strong>Availability:</strong> Mon–Fri, 10 AM–6 PM</p>
+        </div>
+      </div>
+
+      <div class="dept-card">
+        <img src="ortho.png" alt="">
+        <div class="dept-info">
+          <h3>Orthopedics</h3>
+          <p><strong>Doctors:</strong> 15 Orthopedic Surgeons</p>
+          <p><strong>Facilities:</strong> Joint Replacement, Physiotherapy</p>
+          <p><strong>Availability:</strong> Daily, 9 AM–8 PM</p>
+        </div>
+      </div>
+
+      <div class="dept-card">
+        <img src="pedia.jpg" alt="">
+        <div class="dept-info">
+          <h3>Pediatrics</h3>
+          <p><strong>Doctors:</strong> 8 Child Specialists</p>
+          <p><strong>Facilities:</strong> NICU, Vaccination, Developmental Care</p>
+          <p><strong>Availability:</strong> Mon–Sat, 9 AM–5 PM</p>
+        </div>
+      </div>
+
+      <div class="dept-card">
+        <img src="patho.jpg" alt="">
+        <div class="dept-info">
+          <h3>Pathology & Diagnostics</h3>
+          <p><strong>Doctors:</strong> 6 Pathologists</p>
+          <p><strong>Facilities:</strong> Lab Testing, Biopsy, Blood Bank</p>
+          <p><strong>Availability:</strong> 24x7</p>
+        </div>
+      </div>
+
+      <div class="dept-card">
+        <img src="dentistry.webp" alt="">
+        <div class="dept-info">
+          <h3>Dentistry</h3>
+          <p><strong>Doctors:</strong> 9 Dental Surgeons</p>
+          <p><strong>Facilities:</strong> Root Canal, Braces, Cosmetic Care</p>
+          <p><strong>Availability:</strong> Mon–Sat, 10 AM–7 PM</p>
+        </div>
+      </div>
+
+      <div class="dept-card">
+        <img src="gyne.jpg" alt="">
+        <div class="dept-info">
+          <h3>Gynecology & Obstetrics</h3>
+          <p><strong>Doctors:</strong> 10 Gynecologists</p>
+          <p><strong>Facilities:</strong> Maternity Care, IVF, Ultrasound</p>
+          <p><strong>Availability:</strong> 24x7</p>
+        </div>
+      </div>
+
+      <div class="dept-card">
+        <img src="general sergery.jpg" alt="">
+        <div class="dept-info">
+          <h3>General Surgery</h3>
+          <p><strong>Doctors:</strong> 14 Surgeons</p>
+          <p><strong>Facilities:</strong> Laparoscopy, Trauma Surgery, ICU Support</p>
+          <p><strong>Availability:</strong> 24x7</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <footer>
+  <div class="footer-social">
+    <a href="#" class="linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="#" class="instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="mailto:example@gmail.com" class="mail"><i class="fa-solid fa-envelope"></i></a>
+    <a href="https://wa.me/91XXXXXXXXXX" class="whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="#" class="facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" class="youtube"><i class="fa-brands fa-youtube"></i></a>
+  </div>
+
+  <p>© 2025 Alpha Hospital | All Rights Reserved</p>
+</footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+   // NAV drawer toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+    menuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+      menuToggle.textContent = navMenu.classList.contains("active") ? "✕" : "☰";
+    });
+
+    // Reveal animation for department cards
+    const deptCards = document.querySelectorAll(".dept-card");
+    const revealCards = () => {
+      const triggerPoint = window.innerHeight * 0.85;
+      deptCards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < triggerPoint) card.classList.add("visible");
+      });
+    };
+    window.addEventListener("scroll", revealCards);
+    revealCards();
+/* Profile Dropdown */
+const profileIcon = document.getElementById("profileIcon");
+const profileDropdown = document.getElementById("profileDropdown");
+
+profileIcon.addEventListener("click", () => {
+  profileDropdown.style.display =
+    profileDropdown.style.display === "flex" ? "none" : "flex";
+});
+
+/* Hide dropdown when clicking outside */
+document.addEventListener("click", (e) => {
+  if (!profileIcon.contains(e.target) && !profileDropdown.contains(e.target)) {
+    profileDropdown.style.display = "none";
+  }
+});
+
+  </script>
+</body>
+</html>
